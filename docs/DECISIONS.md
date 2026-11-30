@@ -1,0 +1,28 @@
+# Decision log
+
+Who decides: **Student A** = Avital Adler · **Student B** = Noa Katz · **Agent** = Claude Code (proposals
+and technical execution only; every product decision below was approved by a student).
+Prompt numbers refer to `prompts/PROMPT_LOG_A.md`.
+
+| ID | Date | Decision | Decided by | Source / evidence |
+|---|---|---|---|---|
+| D-01 | 2026-11-30 | Restart the project under a phased specification (Phases 0–10, approval gates, PRD before code); earlier checkpoint plans cancelled | Student A | Prompt 3 |
+| D-02 | 2026-11-30 | Concept **Deadline Guardian** chosen over five alternatives (scored comparison by the agent) | Student A | Prompt 4 |
+| D-03 | 2026-11-30 | Add a 7th, read-only, deterministic tool `validate_plan`; keep the six classroom tools unchanged | Student A | Prompt 4; PRD §8.4 |
+| D-04 | 2026-11-30 | Independent five-role review of PRD v0.2 by a separate Claude subagent (PM, MCP architect, security, QA, academic): 17 findings (1 critical, 7 high), all resolved in v0.3 | Agent proposed, Student A approved | PRD §21 |
+| D-05 | 2026-11-30 | PRD v0.4: one authentic pull → contribution → commit → push cycle for Student B (owns `safety.py`); no separate Google Cloud project for B; immutable approved plans; fail closed if no verified approval channel; partial-failure recovery without automatic deletion | Student A | Prompt 5; PRD §21 |
+| D-06 | 2026-11-30 | Private repository `deadline-guardian-mcp` on Student A's account; invite Student B and the lecturer; public only after a full history scan **and** Student A's approval | Student A | Prompts 4–5 |
+| D-07 | 2026-11-30 | Google credentials only in `C:\google_secrets` (outside OneDrive and the repo); never shared between computers | Student A | Prompts 4–5 |
+| D-08 | 2026-11-30 | Group ID `noavital`; report file name (`ex02` vs `03`) left open for the lecturer — official wording not changed | Student A | Prompt 4 |
+| D-09 | 2026-11-30 | Earlier draft (cancelled plan) moved to a backup folder outside the project; integrity verified (4 628 files SHA-256, `git fsck`, identical 2-commit history). `.git` could not be moved by Windows, so it was copied, verified, then removed from the project | Student A approved; Agent executed | Phase 3 report |
+| D-10 | 2026-11-30 | Course materials (slides, summary PDF) stay local and are excluded by `.gitignore` | Student A | Prompt 3 §8 |
+| D-11 | 2026-11-30 | Prompt logs are generated from the real session transcript (verbatim English; Hebrew prompts translated and labelled) | Agent proposed, Student A approved scope | Prompt 5 §9 |
+
+| D-12 | 2026-11-30 | Repository created by Student A in the GitHub web UI (no GitHub CLI); commits attributed to her GitHub-provided noreply address instead of a personal email | Student A | Prompts 6–7 |
+| D-13 | 2026-11-30 | A dedicated Google account for demos/tests, separate from GitHub and personal mail; old L05 tokens not reused; account and scopes verified before any write | Student A | Prompt 7; PRD §10.3 |
+
+## Pending decisions
+
+| ID | Question | Owner | When |
+|---|---|---|---|
+| P-02 | Approval mode: `elicit` (if supported) / verified `host` fallback / fail closed | Agent tests, Student A decides | Phase 5 |
