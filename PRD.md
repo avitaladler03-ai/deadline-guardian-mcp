@@ -4,8 +4,8 @@
 |---|---|
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
-| Repository | `deadline-guardian-mcp` — private, on Student A's GitHub account; access for Student B and the lecturer |
-| Status | **v0.4 — approved by the team on 2026-11-30 with refinements (§21). Implementation starts in Phase 5.** |
+| Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B invited as collaborator |
+| Status | **v0.5 — approved by the team (§21). Phase 3 complete; implementation starts in Phase 5.** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -326,7 +326,7 @@ is reported only from a reliable host measurement (e.g. `/context`), otherwise l
 
 | Phase | Who | Work | Evidence |
 |---|---|---|---|
-| 3 | A | Creates the private repo on her account; pushes PRD + skeleton; invites B and the lecturer | Commit ids, invitation status |
+| 3 | A | Creates the repo on her account; pushes PRD; audits it and makes it public; invites B as collaborator | Commit ids, visibility, invitation status |
 | 5 | A | Pushes the server with a stub `safety.py` (fixed interface, §8.5) | Commit |
 | 5–6 | **B — one authentic cycle** | On **her own computer and GitHub account**: `git pull` → implements `safety.py` + `tests/test_safety.py` with Claude Code (shared Claude account) → logs her prompts in `prompts/PROMPT_LOG_B.md` → commits under her own identity → pushes | Her commit id and author on GitHub |
 | 6 | A | Pulls and integrates B's module; tests green; records the integration commit | Commit ids |
@@ -350,7 +350,7 @@ write, fail closed. Course materials stay local.
 |---|---|---|---|
 | Elicitation unsupported in the desktop host | M | M | `host` mode with verified ask rules; decision recorded |
 | Auto permission mode or a "don't ask again" rule skips host prompts | M | H | Default `elicit` mode is server-side; for `host` mode inspect settings before demos |
-| Lecturer invitation to the private repo not accepted, or expired (GitHub invitations expire after a few days — verify) | M | **Critical** | Invite at repo creation; check acceptance daily; re-invite if expired; if not confirmed by **Dec 6**, propose making the repo public **only after a full security scan incl. Git history and with Student A's explicit approval** |
+| Repository not accessible to the lecturer at the deadline | L | **Critical** | Repository is public (no invitation needed); access re-checked from a logged-out browser before submission; a release audit precedes every push |
 | Neither elicitation nor a verified host prompt is available → writes refused | L | **High** (blocks OR-5/6) | Detected in Phase 5 before demos; escalate to the team for a decision — never silently weaken |
 | Testing-mode refresh token expires (7 days) | H | M | Capture evidence early; re-run `setup_auth.py` |
 | `calendar.freebusy` scope insufficient | L | L | Fallback `calendar.readonly` |
@@ -369,7 +369,7 @@ write, fail closed. Course materials stay local.
 |---|---|---|---|
 | OR-1, OR-2 | New repo with full project | D: repo contents vs. this PRD | Repo link |
 | OR-3, GF-3 | §15 | `git log --format='%an'`, contributors page | Commit ids in README |
-| OR-4 | Invitations | Access check from B's account; lecturer acceptance tracked | Invitation status screenshot |
+| OR-4 | Public repository | Logged-out browser check before submission | Screenshot of public repo page |
 | OR-5 | `create_draft` | M tests; R: Scenario B, E1 | Gmail Drafts screenshot |
 | OR-6 | `create_event` | M tests; R: Scenario B, E1 | Calendar screenshot |
 | OR-7, OS-4 | `screenshots/` + README | D: render check on GitHub | README |
@@ -475,3 +475,8 @@ and any change requires re-approval (TR-8); `host` fallback only if verified by 
 fail closed (§10.4); partial-failure recovery with fixed order, draft last, resume by idempotent re-run,
 no automatic deletion (TR-13); draft idempotency promoted to Must (TR-12); public visibility only after
 a full history scan and explicit approval (§16).
+
+**Revision v0.5 — 2026-11-30 (decided by Student A):** repository made public instead of private after a
+public-release audit of all tracked files, commit metadata and Git history (no credentials, tokens,
+private emails, student IDs, personal paths or course materials found). The lecturer needs no
+invitation; Student B is invited as a collaborator to push directly. A release audit precedes every push.

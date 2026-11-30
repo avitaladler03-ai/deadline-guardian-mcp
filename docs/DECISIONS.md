@@ -17,12 +17,14 @@ Prompt numbers refer to `prompts/PROMPT_LOG_A.md`.
 | D-09 | 2026-11-30 | Earlier draft (cancelled plan) moved to a backup folder outside the project; integrity verified (4 628 files SHA-256, `git fsck`, identical 2-commit history). `.git` could not be moved by Windows, so it was copied, verified, then removed from the project | Student A approved; Agent executed | Phase 3 report |
 | D-10 | 2026-11-30 | Course materials (slides, summary PDF) stay local and are excluded by `.gitignore` | Student A | Prompt 3 §8 |
 | D-11 | 2026-11-30 | Prompt logs are generated from the real session transcript (verbatim English; Hebrew prompts translated and labelled) | Agent proposed, Student A approved scope | Prompt 5 §9 |
-
 | D-12 | 2026-11-30 | Repository created by Student A in the GitHub web UI (no GitHub CLI); commits attributed to her GitHub-provided noreply address instead of a personal email | Student A | Prompts 6–7 |
 | D-13 | 2026-11-30 | A dedicated Google account for demos/tests, separate from GitHub and personal mail; old L05 tokens not reused; account and scopes verified before any write | Student A | Prompt 7; PRD §10.3 |
+| D-14 | 2026-11-30 | First push done **manually by Student A** after the agent's push was blocked by Claude Code's auto-mode permission classifier (the agent did not work around it). Verified: local = remote = `085b3ad`; author and committer = noreply; remote has exactly 5 files; no secrets, ID-like numbers or course materials | Student A executed; Agent verified | Prompts 8–10 |
+| D-15 | 2026-11-30 | Repository made **public** (supersedes "private" in D-06) so the lecturer and grader have unrestricted access. Precondition: public-release audit of tracked files, prompt logs, commit metadata and full history — passed (only false positives: `.gitignore` patterns, the public noreply ID, Noa's public GitHub username). Residual, accepted: student names (needed for attribution) and the lecturer's official contact address quoted from the assignment instructions. **Verified after the switch:** anonymous web/raw access HTTP 200, API `visibility=public`, credential-free `git ls-remote`, course material 404 | Student A | Prompts 11–12 |
 
 ## Pending decisions
 
 | ID | Question | Owner | When |
 |---|---|---|---|
 | P-02 | Approval mode: `elicit` (if supported) / verified `host` fallback / fail closed | Agent tests, Student A decides | Phase 5 |
+| P-03 | Collaborator invitation for Noa (username `katznoa22-hash` unconfirmed) and her acceptance; lecturer needs none (public repo) | Student A sends; Noa accepts | Phase 3 → tracked until accepted |
