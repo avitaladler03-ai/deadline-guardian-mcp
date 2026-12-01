@@ -299,14 +299,15 @@ in the same clone, with her own Git identity and her own verified GitHub sign-in
 
 | Document | Purpose |
 |---|---|
-| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (78) |
+| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (80) |
 | [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md) | Student B's numbered real prompts (5) |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-48) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-49) |
 | [AI_USAGE.md](AI_USAGE.md) | AI-usage declaration |
 | [PRD.md](PRD.md) | Requirements, architecture, traceability, review log |
 | [docs/DEMO_RESULTS.md](docs/DEMO_RESULTS.md) · [docs/DEMO_RUNBOOK_CLI.md](docs/DEMO_RUNBOOK_CLI.md) | Real results and the demo procedure |
 | [docs/ELICITATION_TESTS.md](docs/ELICITATION_TESTS.md) | Approval channel: desktop app vs. CLI |
 | [docs/INTEGRATION_CHECK.md](docs/INTEGRATION_CHECK.md) | Fresh-clone and live read-only check |
+| [docs/FINAL_AUDIT.md](docs/FINAL_AUDIT.md) | Final security audit and requirements checklist |
 | [docs/HANDOFF_STUDENT_B.md](docs/HANDOFF_STUDENT_B.md) · [docs/EMAIL_TEMPLATES_E1_E4.md](docs/EMAIL_TEMPLATES_E1_E4.md) | Student B's task and the demo emails |
 | [reflection.md](reflection.md) | Our shared reflection in the four L06 sections (drafted with ChatGPT's help, reviewed and approved by both students) |
 

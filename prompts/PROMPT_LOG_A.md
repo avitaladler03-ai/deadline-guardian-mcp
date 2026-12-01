@@ -1904,3 +1904,47 @@ Do not modify application code, repeat completed demonstrations, or search again
 Do not create any additional Gmail drafts or Calendar events, and do not send emails.
 Communicate in Hebrew and guide me step by step.
 ```
+
+## Prompt 79 — 2026-12-01 22:32 (Israel time) — Active
+
+**Outcome:** The Phase 9 completion was committed and pushed as `avitaladler03-ai` (`4473928`). Phase 10: a security audit of the whole Git history on a fresh public clone found no secrets, no personal paths, no student or test-account addresses and no screenshot metadata; the repository is public, clean and in sync; the fresh clone installs and passes 88 tests. A requirements checklist with evidence, the open limitations and a suggested self-assessment were prepared (`docs/FINAL_AUDIT.md`, D-49). Nothing committed after `4473928`.
+
+```text
+Approved. Commit and push all pending changes as Student A (avitaladler03-ai), then proceed to Phase 10.
+Perform the following final checks:
+
+1. Conduct a comprehensive security audit, including the entire Git history, tracked files, screenshots, metadata, credentials, tokens, and personal information.
+2. Verify that the GitHub repository is public, clean, and fully synchronized.
+3. Verify installation and all 88 automated tests from a fresh clone.
+4. Review the lecturer's official assignment requirements and grading criteria.
+5. Prepare a final checklist showing which requirements are fully satisfied, partially satisfied, or still missing, with supporting evidence.
+6. Transparently identify any limitations, including the collaboration workflow and the missing screenshot 22a. Do not attempt to recreate missing evidence.
+7. Prepare a suggested self-assessment grade with justification based on the official grading criteria and actual project achievements.
+
+Do not modify application code, repeat completed live demonstrations, or create additional Gmail or Calendar data.
+If you discover a security issue, stop and report it before taking corrective action. Never display secret values.
+Do not claim that all lecturer requirements are satisfied unless verified.
+Communicate in Hebrew. At the end, provide a clear summary of what remains before submission.
+```
+
+## Prompt 80 — 2026-12-01 22:39 (Israel time) — Active
+
+**Outcome:** The Phase 10 documentation (`docs/FINAL_AUDIT.md`, D-49, Prompts 79–80, README and AI_USAGE links and counts) was committed and pushed as `avitaladler03-ai`; the repository was verified public, clean and in sync. All documented limitations stay as written. The final submission document waits for the official Moodle instructions and the Word template.
+
+```text
+Approved. Commit and push the Phase 10 documentation as Student A (avitaladler03-ai).
+
+Verify that the final repository is clean, public, and synchronized with GitHub.
+
+Provide the final repository URL, latest commit hash, and a concise summary of the completed project.
+
+Keep all documented limitations transparent.
+
+Do not modify application code, repeat tests or demonstrations, create additional Google data, or generate artificial commits.
+
+Do not delete any local files or screenshots.
+
+Wait for me to provide the official Moodle assignment instructions and Word submission template before preparing the final submission document.
+
+Communicate in Hebrew.
+```
