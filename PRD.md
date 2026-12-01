@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B (`katznoa22-hash`) is a collaborator (invitation accepted 2026-12-01, D-34) |
-| Status | **v0.8 — approved by the team (§21). Phases 3–5 complete; Phase 6 in progress (elicitation tested; demos in the Claude Code CLI; Student B's `safety.py` implemented).** |
+| Status | **v0.9 — approved by the team (§21). Phases 3–8 complete: Scenarios A–D and E1–E5 pass live; 88 tests pass, also in a fresh clone; capacity bug fixed (D-44). Phase 9 (documentation) in progress; Phase 10 (review and submission) open.** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -326,7 +326,7 @@ among other submissions.
 Efficiency: tool-call counts and wall-clock time per scenario come from real transcripts; token usage
 is reported only from a reliable host measurement (e.g. `/context`), otherwise labelled as an estimate.
 
-## 15. Collaboration plan (two computers, two GitHub accounts, one shared Claude account)
+## 15. Collaboration plan (two GitHub accounts, one shared Claude account; in practice one computer, D-35)
 
 | Phase | Who | Work | Evidence |
 |---|---|---|---|
@@ -428,11 +428,11 @@ write, fail closed. Course materials stay local.
 | 2 PRD | Nov 30 – Dec 1 | This document | Team approval |
 | 3 Repo | Dec 1 | Repo, invitations, first push | Access verified |
 | 4 OAuth | Dec 1 | `C:\google_secrets`, re-authorised token (scopes checked via metadata only) | Scopes verified |
-| 5 Server | Dec 2 | 7 tools, stub `safety.py`, U/M/P tests, approval mode decided | Tests green |
-| 6 Baseline + B | Dec 2–3 | Registration, Scenarios A–D, screenshots; B's cycle (`safety.py`) pulled and integrated | Evidence, her commit |
-| 7 Innovation | Dec 3–4 | Scenarios E1–E5 | Evidence |
-| 8 Integration check | Dec 4–5 | Fresh clone, full tests, fixes | Logs |
-| 9 Docs | Dec 5–6 | README, reflection (students), AI_USAGE, logs | Review |
+| 5 Server | Dec 2 | 7 tools, stub `safety.py`, U/M/P tests, approval mode decided | Tests green — **done Dec 1** |
+| 6 Baseline + B | Dec 2–3 | Registration, Scenarios A–D, screenshots; B's cycle (`safety.py`) pulled and integrated | Evidence, her commit — **done Dec 1** (commit `5e674af`, D-37) |
+| 7 Innovation | Dec 3–4 | Scenarios E1–E5 | Evidence — **done Dec 1**, all pass (D-38..D-43) |
+| 8 Integration check | Dec 4–5 | Fresh clone, full tests, fixes | Logs — **done Dec 1** (D-44, D-45) |
+| 9 Docs | Dec 5–6 | README, reflection (students), AI_USAGE, logs | Review — **in progress** (README, AI_USAGE drafted; reflection pending) |
 | 10 Review & submit | Dec 6–7 | Red-team review, fresh clone, self-assessment, PDFs; access confirmed | Final checklist |
 
 ## 20. Open questions
@@ -498,3 +498,11 @@ a dialog; elicitation test results recorded (OQ-4 resolved). See `docs/DECISIONS
 ambiguity codes; flags are stated to be advisory, and a failed scan returns `scan_error` instead of
 `[]`. §15 and OQ-5 record that Student B worked on Student A's computer under her own verified
 GitHub identity. See `docs/DECISIONS.md` D-35, D-36.
+
+**Revision v0.9 — 2026-12-01 (implementation status, Student A):** all classroom (A–D) and advanced
+(E1–E5) scenarios ran live and pass (`docs/DEMO_RESULTS.md`). Live testing found a capacity
+double-count in `validate_plan` for already-existing blocks; it was fixed with regression tests (D-44).
+Three smaller findings stay possible future improvements: no explicit `issues` entry for capacity
+infeasibility, `next_step` not recognising a completed plan, and `"me"` rejected as a plan draft
+recipient by design (D-40, D-42). Fresh-clone check: 88 tests pass, live read-only server check OK
+(D-45). The milestone table records the actual completion dates. Requirements are unchanged.

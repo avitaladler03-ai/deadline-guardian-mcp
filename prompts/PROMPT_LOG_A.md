@@ -1781,3 +1781,55 @@ Do not repeat scenarios E1–E5 or search for the missing screenshot 22a again. 
 Report the results and wait for my approval before making another commit or starting Phase 9.
 Communicate in Hebrew.
 ```
+
+## Prompt 75 — 2026-12-01 22:15 (Israel time) — Active
+
+**Outcome:** Phase 8 documentation committed and pushed (`ed5676a`). Phase 9: the assignment requirements were re-read from the L06 slides; README rewritten as the full project report; PRD updated to v0.9; `AI_USAGE.md` written from the prompt logs and session records; D-46 added; reflection guiding questions given in Hebrew (no reflection written for the students); remaining gaps reported, including the missing `/mcp` screenshot. No code changed, no demo repeated, no Gmail/Calendar write. Nothing committed.
+
+```text
+Yes, approve the commit and push of the Phase 8 documentation as Student A (avitaladler03-ai).
+Proceed to Phase 9:
+
+1. Review the original assignment requirements and grading criteria.
+2. Expand README.md into a complete project report covering:
+   * Project purpose and innovation.
+   * System architecture and MCP components.
+   * Prerequisites and step-by-step installation instructions.
+   * Google OAuth setup and secure credential storage.
+   * Claude Code MCP registration instructions.
+   * All seven implemented tools and intentionally excluded tools.
+   * Human approval, prompt injection protection, and duplicate prevention.
+   * Actual results of scenarios A–D and E1–E5.
+   * Existing reviewed screenshots.
+   * The capacity bug, its fix, and regression tests.
+   * Clean-clone verification and all 88 passing tests.
+   * Contributions of both students and links to both prompt logs.
+   * Known limitations and future improvements.
+3. Update the PRD to reflect the current implementation and project status.
+4. Prepare an accurate AI usage declaration based on the actual prompt logs.
+5. Review the reflection requirements and provide guiding questions for both students in Hebrew. Do not invent or write personal reflections on our behalf.
+6. Verify that all documentation is consistent with the actual implementation and assignment requirements.
+7. Report any remaining gaps before submission.
+
+Do not fabricate evidence, repeat completed demos, search again for screenshot 22a, or modify application code.
+Do not perform any Gmail or Calendar write operations.
+Wait for my approval before committing and pushing Phase 9.
+Communicate in Hebrew.
+```
+
+## Prompt 76 — 2026-12-01 22:20 (Israel time) — Active
+
+**Outcome:** ChatGPT (guidance, troubleshooting, preparing prompts for Claude Code) was added to `AI_USAGE.md` as the students' own statement; Phase 9 was committed and pushed as `avitaladler03-ai`. A `reflection.md` structure with the four required sections and separate spaces for each student was prepared and left uncommitted until the students write their answers. No code changed, no demo repeated.
+
+```text
+Yes, approve the commit and push of Phase 9 as Student A (avitaladler03-ai).
+Before proceeding:
+
+1. Verify that the README, PRD, AI_USAGE.md, DECISIONS.md, and prompt logs are committed and synchronized with GitHub.
+2. Include ChatGPT in the AI usage declaration, since it was also used for guidance, troubleshooting, and preparing prompts for Claude Code.
+3. Prepare the reflection.md structure with the four required sections and separate spaces for both students' personal reflections. Do not invent personal experiences or answers.
+4. Wait for me to provide the /mcp screenshot and our reflection answers.
+
+Do not repeat completed demos or modify application code.
+Communicate in Hebrew.
+```
