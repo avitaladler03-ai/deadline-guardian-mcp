@@ -305,7 +305,7 @@ the plan's already-existing blocks from that cap; `validate()` then adds those b
 hides the new 120-minute block), so 960 + 360 = 1320 instead of 960. Effect: on a re-run where the
 daily cap is the limiting factor, capacity is overstated and an actually infeasible remainder could
 be reported as feasible (PRD TR-5/TR-13). It cannot cause a write without approval or a duplicate.
-**Possible future improvement (not implemented):** count existing plan blocks against the per-day cap.
+**Fixed after the demos (D-44):** `capacity()` now deducts the plan's existing blocks from their day's cap. Regression tests in `tests/test_planning.py` reproduce both symptoms (capacity unchanged after the writes; a resume that is limited by the daily cap stays `infeasible` instead of `blocked` + `insufficient_blocks`); both fail on the old code. The live results above were recorded with the old code and are left as they were; the fix changes only `summary.free_capacity_minutes` for these runs (E1/E3 would show 960), not their status or writes.
 
 **Finding 4 — `next_step` does not notice a completed plan (clarity gap, not a PRD violation).**
 `actions.validate_plan` returns the same `next_step` ("call create_event for each canonical event and
@@ -330,7 +330,7 @@ Gmail and Calendar evidence is `09-b-gmail-drafts.png`, `10-b-calendar.png`, `13
 
 | Call (transcript) | Result |
 |---|---|
-| `validate_plan` | `ok`, no issues; same plan `DG-6d0fe20384`; all 4 events `already_exists` (summary still shows `free_capacity_minutes: 1320`, Finding 3) |
+| `validate_plan` | `ok`, no issues; same plan `DG-6d0fe20384`; all 4 events `already_exists` (summary still shows `free_capacity_minutes: 1320`, Finding 3, fixed afterwards in D-44) |
 | `create_event` block 1/3, 2/3, 3/3, marker | each `status: already_exists`, `written: false`, returning the ID of the event created in E1 |
 | `create_draft` | `status: already_exists`, `written: false` (matched by To + Subject + body, D-21) |
 | Server approval dialog | **None** — a no-op re-run asks nothing (D-19) |

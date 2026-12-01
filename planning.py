@@ -13,15 +13,19 @@ from calendar_tools import fingerprint, free_windows, parse_local
 from plan_model import Plan, canonical, norm, plan_id
 
 
-def capacity(busy, current: datetime, cutoff: datetime, day_start: str, day_end: str, cap: int) -> int:
-    """Free minutes (windows >= 30 min, per-day cap) between now and the buffer cut-off."""
-    total, day = 0, current.date()
+def capacity(busy, current: datetime, cutoff: datetime, day_start: str, day_end: str, cap: int,
+             done_per_day: dict | None = None) -> int:
+    """Free minutes (windows >= 30 min, per-day cap) between now and the buffer cut-off.
+
+    Plan blocks that already exist use up part of their day's cap (done_per_day), so they are
+    not counted twice when the caller adds them back as done work."""
+    total, day, done_per_day = 0, current.date(), done_per_day or {}
     while day <= cutoff.date():
         ws = max(datetime.combine(day, time.fromisoformat(day_start), current.tzinfo), current)
         we = min(datetime.combine(day, time.fromisoformat(day_end), current.tzinfo), cutoff)
         if ws < we:
             free = sum((e - s).total_seconds() // 60 for s, e in free_windows(busy, ws, we, 30))
-            total += min(int(free), cap)
+            total += min(int(free), max(0, cap - done_per_day.get(day, 0)))
         day += timedelta(days=1)
     return total
 
@@ -39,7 +43,7 @@ def validate(plan: Plan, busy: list, existing: set[str], current: datetime) -> d
     if deadline.time() == time(0, 0) and not plan.deadline_confirmed:
         add("midnight_unconfirmed", "error", "Deadline at 00:00 is ambiguous: ask the user (start or end of the day?).")
     canon = canonical(plan, pid)
-    spans, per_day, planned, done_minutes = [], {}, 0, 0
+    spans, per_day, done_per_day, planned, done_minutes = [], {}, {}, 0, 0
     for i, ev in enumerate(canon["events"]):
         s, e = parse_local(ev["start"]), parse_local(ev["end"])
         ev["status"] = "already_exists" if fingerprint(ev["title"], s, e) in existing else "to_create"
@@ -53,6 +57,7 @@ def validate(plan: Plan, busy: list, existing: set[str], current: datetime) -> d
         per_day[s.date()] = per_day.get(s.date(), 0) + minutes
         if ev["status"] == "already_exists":
             done_minutes += minutes
+            done_per_day[s.date()] = done_per_day.get(s.date(), 0) + minutes
             spans.append((s, e, idx))
             continue
         if s < current:
@@ -73,7 +78,7 @@ def validate(plan: Plan, busy: list, existing: set[str], current: datetime) -> d
     for day, minutes in per_day.items():
         if minutes > plan.daily_cap_minutes:
             add("daily_cap_exceeded", "error", f"{minutes} min on {day:%d/%m}; cap is {plan.daily_cap_minutes}.")
-    free = capacity(busy, current, cutoff, plan.day_start, plan.day_end, plan.daily_cap_minutes)
+    free = capacity(busy, current, cutoff, plan.day_start, plan.day_end, plan.daily_cap_minutes, done_per_day)
     feasible = free + done_minutes >= plan.required_minutes
     if planned < plan.required_minutes and feasible:
         add("insufficient_blocks", "error", f"Planned {planned} of {plan.required_minutes} min; add blocks.")

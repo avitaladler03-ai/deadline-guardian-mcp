@@ -92,3 +92,25 @@ def test_past_deadline_and_warnings():
     assert "deadline_passed" in codes(run(make_plan(deadline="2026-11-30T12:00")))
     r = run(make_plan(blocks=(("2026-12-02T07:00", "2026-12-02T07:30"), ("2026-12-03T18:00", "2026-12-03T21:30"))))
     assert {"outside_daily_window", "block_length"} <= codes(r)
+
+
+def after_writes(plan):
+    """Run validate as if every block of the plan had already been created (busy + fingerprints)."""
+    events = canonical(plan, plan_id(plan))["events"]
+    fps = {fingerprint(e["title"], parse_local(e["start"]), parse_local(e["end"])) for e in events}
+    return run(plan, busy=[(e["start"], e["end"]) for e in events if e["kind"] == "block"], existing=fps)
+
+
+def test_capacity_is_unchanged_after_the_plan_is_written():
+    """Regression (D-44): existing blocks used the daily cap twice (E1 live: 960 -> 1320)."""
+    plan = make_plan()
+    before, after = run(plan), after_writes(plan)
+    assert after["summary"]["free_capacity_minutes"] == before["summary"]["free_capacity_minutes"]
+
+
+def test_resume_stays_infeasible_when_the_daily_cap_limits():
+    """Regression (D-44): 3 days x 240 min cap = 720 < 900; a resume must not turn this into 'add blocks'."""
+    plan = make_plan(deadline="2026-12-04T23:59", required_minutes=900)
+    for r in (run(plan), after_writes(plan)):
+        assert r["status"] == "infeasible" and r["summary"]["free_capacity_minutes"] == 720
+        assert "insufficient_blocks" not in codes(r)
