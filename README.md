@@ -16,3 +16,4 @@ Claude Code. Nothing is ever sent or deleted.
 | [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Numbered real prompts (Student A) |
 | [docs/ELICITATION_TESTS.md](docs/ELICITATION_TESTS.md) | Approval-channel tests (desktop app vs. CLI) |
 | [docs/DEMO_RUNBOOK_CLI.md](docs/DEMO_RUNBOOK_CLI.md) · [docs/DEMO_RESULTS.md](docs/DEMO_RESULTS.md) | Demo procedure and real results |
+| [docs/HANDOFF_STUDENT_B.md](docs/HANDOFF_STUDENT_B.md) · [docs/EMAIL_TEMPLATES_E1_E4.md](docs/EMAIL_TEMPLATES_E1_E4.md) | Student B's task and the demo emails she sends |

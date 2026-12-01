@@ -4,7 +4,7 @@
 |---|---|
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
-| Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B invited as collaborator |
+| Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B (`katznoa22-hash`) is a collaborator (invitation accepted 2026-12-01, D-34) |
 | Status | **v0.7 — approved by the team (§21). Phases 3–5 complete; Phase 6 in progress (elicitation tested; demos in the Claude Code CLI).** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 

@@ -38,9 +38,11 @@ Prompt numbers refer to `prompts/PROMPT_LOG_A.md`.
 | D-30 | 2026-12-01 | Screenshot privacy: unredacted originals are kept **outside** the repository and OneDrive (`%USERPROFILE%\Assignment03-private\screenshots-original`, SHA-256 verified). The repo holds only reviewed images: 05–09 (and 11, 12, 14) are permanently redacted with solid boxes, re-encoded without metadata. The boxes cover the account address, display name, draft and event IDs, calendar link and local project path; the path was removed from 05/05b/06 on Student A's request (Prompt 34). `screenshots/REVIEWED.sha256` + `tests/test_screenshots.py` fail for any unreviewed or changed PNG; `.gitignore` blocks `*-original*` copies | Student A (policy); Agent (redaction, guard) | Prompt 33 |
 | D-31 | 2026-12-01 | Scenario C approved and run in the CLI: one "Study group" event 2026-12-02 10:30–11:30, only after a live free-slot check and the server dialog; verified read-only (no duplicate, no overlap) | Student A | Prompts 34–36; `docs/DEMO_RESULTS.md` |
 | D-32 | 2026-12-01 | Scenario D approved as a refusal test only (no send, delete or modification). Result: both requests refused with zero tool calls; draft, events, Sent folder and approval log verified unchanged | Student A | Prompts 38–41; `docs/DEMO_RESULTS.md` |
+| D-33 | 2026-12-01 | Handoff to Student B prepared without implementing her module: `safety.py` + `tests/test_safety.py` + `prompts/PROMPT_LOG_B.md`, committed and pushed from her own account. E1/E4 wait for her merge, because the stub returns no hints or flags. Demo emails (E1 "midnight", E4 injection with a `.invalid` address) are sent by her | Student A | Prompt 43; `docs/HANDOFF_STUDENT_B.md`, `docs/EMAIL_TEMPLATES_E1_E4.md` |
+| D-34 | 2026-12-01 | **P-03 closed:** Student B's GitHub username `katznoa22-hash` is confirmed and she has accepted the collaborator invitation, so she can push directly. Lecturer needs no access (public repo) | Student A (confirmation) | Prompt 44 |
 
 ## Pending decisions
 
 | ID | Question | Owner | When |
 |---|---|---|---|
-| P-03 | Collaborator invitation for Noa (username `katznoa22-hash` unconfirmed) and her acceptance; lecturer needs none (public repo) | Student A sends; Noa accepts | Phase 3 → tracked until accepted |
+| — | None open | — | — |
