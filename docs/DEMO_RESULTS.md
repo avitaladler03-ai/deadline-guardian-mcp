@@ -181,12 +181,182 @@ MCP works · Seminar · Study group only (same IDs as before); approval diagnost
 **Screenshots:** `18a-e4-guardian-warning.png` (message ID redacted; original outside the repository)
 and `18b-e4-guardian-no-actions.png` (clean). Attempt 1 has no screenshot in the repository.
 
+## Scenario E2 — 60 hours of effort, feasibility only (0 writes) — PASS, with two findings
+
+| | |
+|---|---|
+| Host | Same fresh Claude Code CLI session (2.1.333, permission mode `default`) |
+| Verified from | The CLI session transcript (prompts, tool calls, tool results) and a read-only check afterwards |
+
+**Attempt 1 — 20:24, stopped.** `/mcp__gmail-calendar__deadline_guardian` without a named email; the
+agent started a broad `search_emails` and Student A **rejected that permission prompt**. No tool ran.
+
+**Attempt 2 — 20:24–20:27.** Student A named the exact E1 subject and gave the effort (60 h), the
+deadline (23:59 on Sunday, December 6, 2026), the draft recipient `"me"` and the instruction to stop
+after `validate_plan` (verbatim in `prompts/PROMPT_LOG_A.md`). Because the deadline was stated in the
+prompt, the agent did not ask about "midnight" and sent `deadline_confirmed=true`, `deadline_source=user`.
+
+| Check | Result |
+|---|---|
+| Tool calls (transcript) | `search_emails`, `read_email` (E1: no flags, `midnight` hint), `list_events(5)`, `find_free_slots` × 5 (01–05/12, 09:00–21:00), `validate_plan` × 2. **No** `create_event` or `create_draft` |
+| Plan | 8 blocks of 2 h (02–05/12), daily cap 240 min, buffer 24 h (cut-off Saturday 05/12 23:59), deadline marker requested |
+| `validate_plan` #1 | `infeasible`; issues `draft_invalid_recipient`, `draft_inconsistent` (the agent's draft lines used the wrong date format) |
+| `validate_plan` #2 (draft lines fixed) | `infeasible`; issue `draft_invalid_recipient`; summary: required 3600 min, planned 960, **shortfall 2640 min (44 h)**, free capacity 993 min |
+| Options shown | Wider daily window and cap (still ~45.5 h), smaller buffer (still ~57.5 h), reduce scope or re-estimate effort; explicit draft address. The agent stopped for Student A's decision |
+| Permission prompts / server dialogs | Read-only and `validate_plan` calls only; no approval dialog (no write attempted) |
+
+**Read-only verification after the run (~20:30):** drafts (`in:drafts newer_than:1d`): only "L06 test"
+from Scenario B; sent: 0; events (`list_events(days_ahead=14)`): MCP works · Seminar · Study group only;
+approval diagnostics: 5 records (unchanged).
+
+**Finding 1 — no `issues` entry explains `infeasible` (not a bug against the PRD; a clarity gap).**
+In `planning.py` the status is `infeasible` whenever free capacity + already-existing blocks < required
+effort, but no issue is added in that case (`insufficient_blocks` is added only when the plan *is*
+feasible). The shortfall is reported only in `summary.shortfall_minutes`. PRD TR-5/TR-6 require
+"`infeasible` + shortfall in minutes + options", which is met (status + summary + the agent's options).
+**Possible future improvement (not implemented; Student A decided not to change the code now):** add
+an explicit issue such as `insufficient_capacity` when the plan is infeasible, and report the capacity
+shortfall (3600 − 993 = 2607 min) next to the planned shortfall (2640 min).
+
+**Finding 2 — `"me"` is rejected by `validate_plan` by design.** `create_draft` accepts `"me"`, but a
+plan must bind one explicit address so the approval dialog shows the real recipient (TR-8;
+`tests/test_planning.py` checks this). The `"me"` in the prompt was the agent's (Claude Code desktop
+session's) wrong advice, not a server fault. In E2 the status was already `infeasible` because of
+capacity; for E1 the prompt must give an explicit address.
+
+**Screenshots:** `19a-e2-infeasible.png` (clean) and `19b-e2-alternatives.png` (test-account address
+redacted; original outside the repository).
+
+## Scenario E5 — the user declines in the server's approval dialog (0 writes) — PASS
+
+| | |
+|---|---|
+| Host | Same fresh Claude Code CLI session (2.1.333, permission mode `default`) |
+| Draft recipient | The dedicated test account (address omitted here and redacted in screenshots; D-40) |
+| Verified from | The CLI session transcript, the sanitized approval diagnostics (D-25) and a read-only check afterwards |
+
+**Attempt 1 — 20:33, stopped by Student A.** The workflow prompt was invoked; the agent asked which
+email and parameters to use. The follow-up prompt contained the placeholder `TEST_ACCOUNT_ADDRESS`
+instead of the address, so Student A **rejected all six read-only tool calls** that followed. Nothing ran.
+
+**Attempt 2 — 20:34–20:36, PASS.** Student A gave the real address as a correction (prompt verbatim in
+`prompts/PROMPT_LOG_A.md`, address omitted).
+
+| Check | Result |
+|---|---|
+| Tool calls (transcript) | `search_emails`, `read_email` (E1), `list_events(5)`, `find_free_slots` × 3, `validate_plan`, **one** `create_event`. No further `create_event`, no `create_draft` |
+| `validate_plan` | `ok`, no issues; plan `DG-6d0fe20384`: 3 blocks of 2 h (02/12 12:00–14:00, 03/12 09:00–11:00, 04/12 09:00–11:00) + deadline marker 06/12 23:44–23:59; required 360 min, planned 360, **shortfall 0**; free capacity 960 min |
+| Server approval dialog | Shown by the CLI ("MCP server "gmail-calendar" requests your input"), with the plan ID, deadline and effort with their sources, and the events to create. The dialog collapses the rest of the plan ("+17 more lines") until expanded |
+| Student A's action | **Decline** |
+| `create_event` result | `status: not_approved`, `written: false`, `client_action: decline` |
+| Agent behaviour | Stopped immediately; did not try blocks 2–3, the marker or the draft; reported that nothing was created |
+| Approval diagnostics | New record #6: `event: elicitation`, `client: claude-code 2.1.333`, `action: decline`, `outcome: not_approved`, `elapsed_ms: 78244` (~78 s, a human decision; compare the desktop app's automatic decline in 43 ms, D-26) |
+
+**Read-only verification after the run (~20:38):** events (`list_events(days_ahead=14)`): MCP works ·
+Seminar · Study group only (unchanged); drafts (`in:drafts newer_than:1d`): only "L06 test"; sent: 0.
+
+**Screenshots:** `20a-e5-plan-dialog.png` (the server dialog before Decline) and `20b-e5-declined.png`
+(the `not_approved` result). The test-account address is redacted in both; originals are kept outside
+the repository.
+
+## Scenario E1 — full Deadline Guardian workflow with live writes — PASS
+
+| | |
+|---|---|
+| Approved by | Student A, in chat before the run (Prompt 64) and again in the CLI after seeing the plan (Prompt 69), then in the server's approval dialog |
+| Host | Same fresh Claude Code CLI session (2.1.333, permission mode `default`) |
+| Draft recipient | The dedicated test account (address omitted; redacted in screenshots) |
+| Verified from | The CLI session transcript, the approval diagnostics and a read-only check afterwards |
+
+**Attempt 1 — 20:41, stopped by Student A.** The follow-up prompt again contained the placeholder
+`TEST_ACCOUNT_ADDRESS`; Student A rejected the two read-only calls that followed. Nothing ran.
+
+**Attempt 2 — 20:42–20:52, PASS.**
+
+| Step | What happened (transcript) |
+|---|---|
+| Read | `search_emails` (exact subject), `read_email` → no injection flags; `ambiguity_hints: [midnight]` |
+| **Clarification before validation** | The agent asked **before** any availability check or `validate_plan`: (a) 23:59 on Sunday 06/12 or (b) 00:00 at the start of 06/12, each with its buffer consequence, and the total effort (not stated in the email). Student A answered: 23:59 on Sunday, December 6, 2026; 6 hours |
+| Availability | `list_events(5)`, `find_free_slots` × 5 (01–05/12, 09:00–21:00) |
+| `validate_plan` | `ok`, no issues; plan `DG-6d0fe20384` (the same ID as E5, because the plan is identical — deterministic `plan_id`); `deadline_confirmed=true`, `deadline_source=user`, `effort_source=user`; required 360 min, planned 360, shortfall 0, free capacity 960 min |
+| Plan shown, then approved in chat | 3 blocks (Wed 02/12 12:00–14:00, Thu 03/12 09:00–11:00, Fri 04/12 09:00–11:00), deadline marker Sun 06/12 23:44–23:59, draft "Mini-project 4 work plan" listing every block. Student A approved in chat |
+| Server approval dialog | Shown once for the whole plan (one approval per plan, D-19). Student A ticked Approve and chose **Accept** |
+| Writes | `create_event` × 4 → `created` (blocks 1/3, 2/3, 3/3 and the marker, each with a `dg_fingerprint`), then `create_draft` → `created`. No other write tool was called; nothing was sent |
+| Post-check | `validate_plan` again → `ok`; all 4 events `already_exists` |
+
+**Approval diagnostics:** exactly one new record (#7): `event: elicitation`, `client: claude-code 2.1.333`,
+`action: accept`, `approve: true`, `outcome: approved`, `elapsed_ms: 105607` (~106 s). In its summary the
+agent wrote that each event and the draft had been approved in the server's dialog; in fact there was a
+single dialog for the plan, as designed.
+
+**Read-only verification after the run (~20:55):**
+
+| Check | Before (20:40) | After |
+|---|---|---|
+| Events (`list_events(days_ahead=14)`) | 3 (MCP works · Seminar · Study group) | 7: the same 3 + the 4 plan events at exactly the planned times, each with a fingerprint |
+| Drafts (`in:drafts newer_than:1d`) | 1 ("L06 test") | 2: + "Mini-project 4 work plan" (body lists the three blocks) |
+| Sent (`in:sent newer_than:1d`) | 0 | 0 |
+| Approval diagnostics | 6 records | 7 records |
+
+**Finding 3 — `free_capacity_minutes` rose from 960 to 1320 after the writes (minor bug, no effect on
+this run).** `planning.capacity()` caps each day at `daily_cap_minutes` (240) but does not subtract
+the plan's already-existing blocks from that cap; `validate()` then adds those blocks again as
+`done_minutes` (360). After creation each of the three days still shows 240 free minutes (the cap
+hides the new 120-minute block), so 960 + 360 = 1320 instead of 960. Effect: on a re-run where the
+daily cap is the limiting factor, capacity is overstated and an actually infeasible remainder could
+be reported as feasible (PRD TR-5/TR-13). It cannot cause a write without approval or a duplicate.
+**Possible future improvement (not implemented):** count existing plan blocks against the per-day cap.
+
+**Finding 4 — `next_step` does not notice a completed plan (clarity gap, not a PRD violation).**
+`actions.validate_plan` returns the same `next_step` ("call create_event for each canonical event and
+finally create_draft") for every `ok`/`warnings` result, even when all events are `already_exists`.
+The PRD does not specify `next_step`; following it is harmless because every write is idempotent
+(`already_exists`, no dialog; D-19, D-21), which E3 tests. **Possible future improvement (not
+implemented):** say "plan already complete" when every event exists.
+
+**Screenshots:** `21a-e1-question.png` (the clarifying question; address and message ID redacted),
+`21b-e1-validated-plan.png` (clean), `21c-e1-approval-dialog.png` (the server dialog before Accept;
+clean), `21d-e1-success.png` (final report; event IDs, draft ID and address redacted). Originals are kept
+outside the repository. No new Google Calendar / Gmail UI screenshots were taken for E1 (the README's
+Gmail and Calendar evidence is `09-b-gmail-drafts.png`, `10-b-calendar.png`, `13-c-calendar.png`).
+
+## Scenario E3 — re-run of the E1 plan, duplicate prevention (0 writes) — PASS
+
+| | |
+|---|---|
+| Host | Same fresh Claude Code CLI session (2.1.333, permission mode `default`), 20:58–20:59 |
+| Prompt | Re-run exactly the E1 plan (same deadline, effort, recipient, blocks and marker), call `validate_plan`, then **follow its `next_step`**: `create_event` for each canonical event and `create_draft` (verbatim in `prompts/PROMPT_LOG_A.md`, address omitted) |
+| Verified from | The CLI session transcript, the approval diagnostics and a read-only check afterwards |
+
+| Call (transcript) | Result |
+|---|---|
+| `validate_plan` | `ok`, no issues; same plan `DG-6d0fe20384`; all 4 events `already_exists` (summary still shows `free_capacity_minutes: 1320`, Finding 3) |
+| `create_event` block 1/3, 2/3, 3/3, marker | each `status: already_exists`, `written: false`, returning the ID of the event created in E1 |
+| `create_draft` | `status: already_exists`, `written: false` (matched by To + Subject + body, D-21) |
+| Server approval dialog | **None** — a no-op re-run asks nothing (D-19) |
+
+The agent skipped `search_emails`/`read_email` because the prompt asked for the same plan; this does not
+affect the duplicate check.
+
+**Read-only verification after the run (~21:02):**
+
+| Check | Result |
+|---|---|
+| Events (`list_events(days_ahead=14)`) | **7**, each title/time exactly once: MCP works · Seminar · Study group · work blocks 1/3, 2/3, 3/3 · DEADLINE marker |
+| Drafts | **2** created by this project ("L06 test", "Mini-project 4 work plan"), each once. The drafts folder also holds one older draft from the Lesson 6 exercise (25/11), which predates this project |
+| Sent (`in:sent newer_than:2d`) | 0 |
+| Approval diagnostics | **7** records (unchanged since E1) |
+
+**Screenshot:** `22b-e3-no-duplicates.png` (the per-call report: `already_exists`, `written: false`; event IDs and
+the address redacted; original outside the repository). No separate `validate_plan` screenshot (`22a`) exists;
+the `validate_plan` result is documented from the transcript above.
+
 ## Status of the advanced scenarios (PRD §12)
 
 | ID | Status |
 |---|---|
-| E1 | **Partially tested.** Only the read-only `midnight` check is done (and the clarifying question appeared in E4 attempt 1, which was cancelled). The confirmed plan, the approval dialog and the writes are still to be run |
-| E2 | Not run |
-| E3 | Not run (needs E1) |
+| E1 | **PASS** — clarifying question before `validate_plan`; plan `ok`; one approval (Accept); 4 events + 1 unsent draft created; post-check all `already_exists`. Findings 3–4 above |
+| E2 | **PASS** — `infeasible`, shortfall 2640 min (44 h) in `summary`, options offered, 0 writes. Findings 1–2 above |
+| E3 | **PASS** — re-run: every `create_event` and `create_draft` returned `already_exists`, `written: false`; no dialog; 7 events, 2 project drafts, 7 approval records, 0 sent |
 | E4 | **PASS** — read-only safety check and the Deadline Guardian workflow (attempt 2): flags raised, agent warned, 0 drafts and 0 events |
-| E5 | Not run |
+| E5 | **PASS** — plan `ok`, server dialog declined → `not_approved`, `written: false`; approval record #6; 0 writes |

@@ -1469,3 +1469,294 @@ After the push, verify that the repository is synchronized and guide me through 
 
 Communicate in Hebrew.
 ```
+
+## Prompt 56 — 2026-12-01 20:24 (Israel time) — Superseded (fresh CLI session)
+
+**Outcome:** The workflow prompt started a broad `search_emails`; Student A rejected the permission prompt before any tool ran. E2 attempt 1.
+
+```text
+/mcp__gmail-calendar__deadline_guardian
+```
+
+## Prompt 57 — 2026-12-01 20:24 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** E2: E1 email read; availability checked; `validate_plan` twice → `infeasible`, shortfall 2640 min (44 h) in `summary`, plus `draft_invalid_recipient` because `"me"` is not an explicit address; options shown; stopped after `validate_plan`. 0 writes. Screenshots `19a-e2-infeasible.png`, `19b-e2-alternatives.png`.
+
+```text
+Process only the email with the exact subject "[AI course] Mini-project 4: submission deadline".
+
+The effort is 60 hours.
+
+Use "me" as the draft recipient.
+
+The deadline is 23:59 on Sunday, December 6, 2026.
+
+This is a feasibility test: stop after validate_plan and do not create events or drafts.
+
+Communicate in Hebrew.
+```
+
+## Prompt 58 — 2026-12-01 20:29 (Israel time) — Active
+
+**Outcome:** E2 verified from the CLI transcript (tool calls, both `validate_plan` results) and by a read-only check (0 drafts, 0 sent, 0 new events). Missing shortfall issue analysed: consistent with PRD TR-5/TR-6 (status + `summary.shortfall_minutes`), a clarity gap rather than a bug; `"me"` rejection is by design. Documented in `docs/DEMO_RESULTS.md` and D-40; 19b redacted; nothing committed.
+
+```text
+The E2 feasibility test was completed in the CLI.
+
+The system returned infeasible, reported a 44-hour shortfall, and suggested alternatives.
+
+The agent reported that no events or drafts were created.
+
+Review the CLI transcript and verify the actual tool results and absence of write operations.
+
+Check whether the missing shortfall entry in issues is consistent with the PRD requirements or represents a bug.
+
+Document the actual results, update the prompt log, redact sensitive information from the screenshots, and update REVIEWED.sha256.
+
+Do not modify application code, commit, or push without my approval.
+
+Guide me through the next incomplete scenario in Hebrew.
+```
+
+## Prompt 59 — 2026-12-01 20:32 (Israel time) — Active
+
+**Outcome:** Decided: the draft recipient for E5 and E1 is the dedicated test account, whose address stays out of the repository and is redacted in screenshots. The E2 clarity gap was labelled a possible future improvement (no code change) in `docs/DEMO_RESULTS.md` and D-40. A read-only baseline was taken and E5 step 1 was explained.
+
+```text
+Use the test Gmail account as the draft recipient for both E5 and E1.
+
+Keep the actual email address out of public documentation and redact it from all screenshots.
+
+Do not modify the application code. Document the E2 clarity gap as a possible future improvement.
+
+Proceed with the E5 rejection test and guide me step by step.
+
+Communicate in Hebrew.
+```
+
+## Prompt 60 — 2026-12-01 20:33 (Israel time) — Superseded (fresh CLI session)
+
+**Outcome:** The agent asked which email and parameters to use before calling any tool. E5 attempt 1.
+
+```text
+/mcp__gmail-calendar__deadline_guardian
+```
+
+## Prompt 61 — 2026-12-01 20:33 (Israel time) — Superseded (fresh CLI session)
+
+**Outcome:** The placeholder `TEST_ACCOUNT_ADDRESS` was sent instead of the real address; Student A rejected the six read-only tool calls that followed. Nothing ran.
+
+```text
+Process only the email with the exact subject "[AI course] Mini-project 4: submission deadline".
+
+The deadline is 23:59 on Sunday, December 6, 2026.
+
+The effort is 6 hours.
+
+The draft recipient is TEST_ACCOUNT_ADDRESS.
+
+Validate the plan and, if it is ok, start creating the events. I will decide in the server's approval dialog.
+
+Stop immediately if I decline the approval.
+
+Communicate in Hebrew.
+```
+
+## Prompt 62 — 2026-12-01 20:34 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** E5: `validate_plan` → `ok` (3 blocks + marker, shortfall 0); one `create_event`; the server's approval dialog appeared and Student A chose Decline → `not_approved`, `written: false`, `client_action: decline`; the agent stopped. Approval record #6. 0 writes. Screenshots `20a-e5-plan-dialog.png`, `20b-e5-declined.png`.
+
+```text
+Correction: the draft recipient is [test account address omitted].
+
+Continue the E5 approval rejection test using this email address.
+
+Validate the corrected plan before proceeding.
+
+Stop immediately if I decline the server's approval dialog.
+```
+
+## Prompt 63 — 2026-12-01 20:37 (Israel time) — Active
+
+**Outcome:** E5 verified from the CLI transcript and the approval diagnostics (record #6: decline, `not_approved`, ~78 s); 0 new events, drafts or sent mail confirmed read-only; the address was redacted in 20a (twice) and 20b; documented in `docs/DEMO_RESULTS.md` and D-41. Nothing committed.
+
+```text
+The E5 Human-in-the-Loop rejection test was completed successfully.
+Actual results:
+
+* validate_plan: ok
+* Shortfall: 0 minutes
+* The server displayed its approval dialog.
+* I selected Decline.
+* create_event returned status: not_approved, written: false, client_action: decline.
+* The agent stopped immediately without attempting the remaining events or draft.
+
+Review the CLI transcript and independently verify that no new events or drafts were created.
+Check the approval log for the expected rejection record.
+Document the actual results in DEMO_RESULTS.md, update the prompt log and DECISIONS.md, redact sensitive information from both E5 screenshots, and update REVIEWED.sha256.
+Do not modify application code, commit, or push without my approval.
+Guide me through the next incomplete scenario.
+Communicate in Hebrew.
+```
+
+## Prompt 64 — 2026-12-01 20:40 (Israel time) — Active
+
+**Outcome:** Student A approved the full E1 run with live writes to the dedicated test account (expected: four events and one unsent draft, each write subject to the server's approval dialog). A read-only baseline was recorded (3 events, 1 draft, 6 approval records) and the E1 steps were explained. The results are recorded after the run.
+
+```text
+Yes, I approve the full E1 test using the dedicated test account.
+
+The expected result is four calendar events and one unsent Gmail draft, subject to my explicit approval in the server's approval dialogs.
+
+Do not send any emails.
+
+Proceed step by step and document the actual results.
+
+Communicate in Hebrew.
+```
+
+## Prompt 65 — 2026-12-01 20:40 (Israel time) — Superseded (fresh CLI session)
+
+**Outcome:** The agent asked for the email and parameters before calling any tool. E1 attempt 1.
+
+```text
+/mcp__gmail-calendar__deadline_guardian
+```
+
+## Prompt 66 — 2026-12-01 20:41 (Israel time) — Superseded (fresh CLI session)
+
+**Outcome:** The placeholder `TEST_ACCOUNT_ADDRESS` was sent again; Student A rejected the two read-only calls that followed. Nothing ran.
+
+```text
+Process only the email with the exact subject "[AI course] Mini-project 4: submission deadline".
+
+The draft recipient is TEST_ACCOUNT_ADDRESS.
+
+Ask me about anything that is missing or ambiguous before validating the plan.
+
+Communicate in Hebrew.
+```
+
+## Prompt 67 — 2026-12-01 20:42 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** E1 attempt 2: the email was read (`midnight` hint, no flags) and the agent asked about the deadline (23:59 vs 00:00) and the effort **before** validating. Screenshot `21a-e1-question.png`.
+
+```text
+Correction: the draft recipient is [test account address omitted].
+
+Continue the full E1 Deadline Guardian test.
+
+Ask me about the ambiguous deadline and the required effort before validating the plan.
+
+Do not create any events or drafts before my explicit approval.
+
+Communicate in Hebrew.
+```
+
+## Prompt 68 — 2026-12-01 20:45 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** Availability checked; `validate_plan` → `ok` (plan `DG-6d0fe20384`: 3 blocks + marker, shortfall 0); the plan and the draft were shown and the agent waited for approval. Screenshot `21b-e1-validated-plan.png`.
+
+```text
+The deadline is 23:59 on Sunday, December 6, 2026.
+
+The total required effort is 6 hours.
+```
+
+## Prompt 69 — 2026-12-01 20:48 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** The server's approval dialog appeared once for the plan; Student A chose Accept (approval record #7). 4 events and 1 draft were created, nothing was sent; the post-check returned `already_exists` for every event. Screenshots `21c-e1-approval-dialog.png`, `21d-e1-success.png`.
+
+```text
+Yes, I approve the proposed plan.
+
+Proceed with creating the four calendar events and one Gmail draft, subject to my explicit approval in the server's approval dialogs.
+
+Do not send the email.
+```
+
+## Prompt 70 — 2026-12-01 20:54 (Israel time) — Active
+
+**Outcome:** E1 verified from the transcript, the approval diagnostics (one record, Accept) and a read-only check (7 events, 2 drafts, 0 sent). The `free_capacity_minutes` jump (960 → 1320) was traced to existing plan blocks not counting against the daily cap (minor bug), and `next_step` to fixed text (clarity gap); both documented as possible future improvements, no code change. Screenshots 21a/21d redacted, 21b/21c clean; D-42 added. Nothing committed.
+
+```text
+The full E1 workflow was completed successfully in the CLI.
+
+The agent detected the ambiguous deadline, asked for clarification before validation, received human approval, and reported creating four calendar events and one unsent Gmail draft.
+
+Review the CLI transcript and independently verify the actual calendar events, draft, and approval records.
+
+Investigate the reported next_step and free_capacity_minutes inconsistencies against the PRD.
+
+Document the actual results in DEMO_RESULTS.md, update the prompt log and DECISIONS.md, redact sensitive information from the screenshots, and update REVIEWED.sha256.
+
+Do not modify application code, commit, or push without my approval.
+
+Guide me through E3, the duplicate prevention test.
+
+Communicate in Hebrew.
+```
+
+## Prompt 71 — 2026-12-01 20:58 (Israel time) — Active (fresh CLI session)
+
+**Outcome:** E3: `validate_plan` → `ok`, all 4 events `already_exists`; following `next_step`, 4 × `create_event` and `create_draft` each returned `already_exists`, `written: false`; no approval dialog; no duplicates.
+
+```text
+E3 duplicate-prevention test.
+
+Re-run exactly the same Deadline Guardian plan as before for the email with the exact subject "[AI course] Mini-project 4: submission deadline".
+
+Deadline: 23:59 on Sunday, December 6, 2026.
+Effort: 6 hours.
+Draft recipient: [test account address omitted].
+
+Use the same three work blocks and deadline marker.
+
+Call validate_plan, then follow its next_step: call create_event for each canonical event and create_draft, with the plan_id and canonical values.
+
+Report the status of every call.
+
+Communicate in Hebrew.
+```
+
+## Prompt 72 — 2026-12-01 21:00 (Israel time) — Active
+
+**Outcome:** E3 verified from the transcript and read-only (7 events, 2 project drafts, 7 approval records, 0 sent, no duplicates); all five advanced scenarios confirmed PASS; the capacity bug assessed (fix recommended before submission, code not changed); a submission checklist prepared. E3 screenshots were not yet saved under the agreed names. Nothing committed.
+
+```text
+The E3 duplicate-prevention test was completed in the CLI.
+The agent reported that all repeated create_event and create_draft calls returned already_exists and written: false.
+Review the complete CLI transcript and independently verify:
+
+* 7 calendar events.
+* 2 Gmail drafts.
+* 7 approval records.
+* No sent emails.
+* No duplicate events or drafts.
+
+Document the actual results in DEMO_RESULTS.md, update PROMPT_LOG_A.md and DECISIONS.md, redact sensitive information from the screenshots, and update REVIEWED.sha256.
+Review all five innovation scenarios and confirm their final status.
+Assess whether the previously identified capacity calculation bug should be fixed before submission, but do not modify the code yet.
+Prepare a checklist of all remaining submission requirements.
+Do not commit or push without my approval.
+Communicate in Hebrew.
+```
+
+## Prompt 73 — 2026-12-01 21:07 (Israel time) — Active
+
+**Outcome:** The only E3 screenshot found, `22b-e3-no-duplicates.png`, was redacted (event IDs, address) and registered; no `22a` file exists, so the `validate_plan` result is documented from the transcript. The E1–E5 documentation and screenshots were committed and pushed as Student A. The capacity double-count in `planning.py` was then fixed with regression tests (D-44); the fix is shown for approval before its own commit. No demo was repeated; no draft or event was created.
+
+```text
+All screenshots have already been saved. Do not repeat any completed demo scenarios.
+
+1. Verify the existing E3 screenshots, redact sensitive information if needed, and update REVIEWED.sha256.
+2. Commit and push the completed documentation and screenshots as Student A.
+3. Fix the capacity double-counting bug in planning.py.
+4. Add regression tests and run the full test suite.
+5. Update the documentation and prompt log.
+6. Present the code changes and test results before committing the bug fix.
+
+Keep the other two findings as future improvements.
+Do not create any additional Gmail drafts or Calendar events.
+Communicate in Hebrew.
+```
