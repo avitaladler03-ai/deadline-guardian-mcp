@@ -1760,3 +1760,24 @@ Keep the other two findings as future improvements.
 Do not create any additional Gmail drafts or Calendar events.
 Communicate in Hebrew.
 ```
+
+## Prompt 74 — 2026-12-01 22:10 (Israel time) — Active
+
+**Outcome:** The capacity fix was committed and pushed as `avitaladler03-ai` (`82fe8ef`). Phase 8: repository clean, in sync and public; a fresh clone outside OneDrive ran `uv sync` and `uv run pytest -q` → 88 passed; the read-only `test_server.py` ran from the clone against the real account → 7 tools, `list_events` OK, no side effects. The steps are reproducible, but the README still lacks installation and registration instructions (Phase 9). Results in `docs/INTEGRATION_CHECK.md` and D-45. Nothing committed after the fix.
+
+```text
+Yes, approve the commit and push of the capacity bug fix as Student A (avitaladler03-ai).
+Then proceed to Phase 8:
+
+1. Verify that the repository is clean and synchronized with GitHub.
+2. Clone the repository into a separate temporary directory.
+3. Run uv sync and uv run pytest -q in the clean clone.
+4. Verify that all 88 tests pass.
+5. Run the required live server verification using test_server.py, without creating drafts, sending emails, or creating calendar events. If the script requires write operations, stop and ask me first.
+6. Verify that the installation instructions are reproducible.
+7. Document the actual results in the appropriate documentation and prompt log.
+
+Do not repeat scenarios E1–E5 or search for the missing screenshot 22a again. Its absence is already documented.
+Report the results and wait for my approval before making another commit or starting Phase 9.
+Communicate in Hebrew.
+```
