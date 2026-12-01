@@ -954,7 +954,7 @@ Wait for my approval before live Gmail or Calendar write tests.
 
 ## Sessions after Prompt 20 (recovered from transcripts)
 
-Prompts 21–33 were recovered on 2026-12-01 from the local Claude Code transcripts of five sessions on
+Prompts 21–33 were recovered on 2026-12-01 from the local Claude Code transcripts of five sessions (later prompts are added the same way) on
 Student A's computer, in timestamp order. Prompt texts are verbatim. Every prompt in this range was
 written in English. Outcomes summarise the agent's final reply. Account addresses, draft/event IDs and
 calendar links that appear in some replies are left out on purpose. The full replies stay in the local
@@ -967,6 +967,7 @@ transcripts, which are not committed.
 | `3a0fde58` | Claude desktop app (Code tab) | desktop elicitation retest (Prompt 27) |
 | `5384c56b` | Claude Code CLI 2.1.332 | CLI elicitation retest (Prompt 28) |
 | `a912029c` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario B live run (Prompt 31) |
+| `b60c2299` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario C live run (Prompts 35–36) |
 
 **Not recoverable from transcripts (flagged):** Student A's manual actions outside the chat. These are
 the choices in approval dialogs, the screenshots and the Google UI checks. They are evidenced
@@ -1158,4 +1159,32 @@ I approve creating one "Study group" event on December 2, 2026, from 10:30 to 11
 Guide me through the CLI demo. Stop before Scenario D.
 
 Keep responses concise in Hebrew and artifacts in English.
+```
+
+## Prompt 35 — 2026-12-01 18:46 (Israel time) — Active
+
+**Outcome:** Scenario C in the CLI: `find_free_slots` for tomorrow 09:00–17:00 returned 10:30–17:00. The agent proposed "Study group" 10:30–11:30 and asked for confirmation before writing. Nothing was written yet.
+
+```text
+Find a free hour tomorrow between 09:00 and 17:00 and add "Study group" there.
+```
+
+## Prompt 36 — 2026-12-01 18:47 (Israel time) — Active
+
+**Outcome:** `create_event("Study group", 2026-12-02 10:30–11:30)`. The server's dialog showed the exact event, and Student A approved it (diagnostics: `accept`, 57.7 s). One event was created and no one was invited. Screenshots `11-c-dialog.png` and `12-c-result.png` (both redacted).
+
+```text
+Yes, create it at 10:30–11:30.
+```
+
+## Prompt 37 — 2026-12-01 18:50 (Israel time) — Active
+
+**Outcome:** Read-only verification: exactly one "Study group" event at 10:30–11:30, no duplicate within 7 days, no overlap with *Seminar*, and one explicit approval in the diagnostics. The path and calendar link were redacted in 11–12, and the hashes, docs and this log were updated. 49 tests and the security scan passed, and a commit was prepared. Stopped before Scenario D.
+
+```text
+Scenario C completed successfully. Claude found the free slot and created Study group from 10:30 to 11:30 on December 2.
+
+Verify the event, approval logs, and absence of conflicts or duplicates through read-only checks. Review and sanitize the new screenshots, update the hashes, documentation, and actual prompt log.
+
+Run tests and prepare a commit. Stop before Scenario D. Respond concisely in Hebrew.
 ```

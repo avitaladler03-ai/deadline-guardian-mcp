@@ -58,3 +58,31 @@ Gmail editor for screenshot 09, and Gmail re-saves an open draft. Its content is
 
 Unredacted originals stay outside the repository. `tests/test_screenshots.py` rejects any screenshot
 that is not listed with its hash in `screenshots/REVIEWED.sha256`.
+
+## Scenario C — free hour tomorrow + "Study group" (1 live write) — PASS
+
+| | |
+|---|---|
+| Approved by | Student A, in chat: one "Study group" event on 2026-12-02 10:30–11:30, subject to a live availability check and server-side approval (Prompt 34) |
+| Pre-check (agent, read-only, ~18:45) | `find_free_slots(2026-12-02, 09:00–17:00, 60)` → free 10:30–17:00; `list_events` → only *Seminar* 09:00–10:30 tomorrow, no "Study group" |
+| Host | Claude Code CLI 2.1.333, permission mode `default` (recorded in the transcript); server `DG_APPROVAL_MODE=elicit` |
+| Prompts (verbatim) | 1. `Find a free hour tomorrow between 09:00 and 17:00 and add "Study group" there.` 2. `Yes, create it at 10:30–11:30.` (the CLI agent proposed the slot and asked for confirmation first) |
+| Tool calls | `find_free_slots(date=2026-12-02, day_start=09:00, day_end=17:00, duration_minutes=60)` → 10:30–17:00 · `create_event("Study group", 2026-12-02T10:30+02:00, 2026-12-02T11:30+02:00)`. No new code or Python file |
+| Server approval | Dialog showed "Study group, Wed 02/12/2026 10:30 - 11:30 (Israel time)" (`11-c-dialog.png`); diagnostics: `accept`, `approve: true`, 57.7 s, `approved` (18:48:28) |
+
+**Results, verified by the agent afterwards with read-only tools only:**
+
+| Check | Tool | Result |
+|---|---|---|
+| Event exists | `list_events(days_ahead=1)` | `Study group` 2026-12-02 10:30–11:30 (+02:00), with the server's fingerprint |
+| No duplicate | `list_events(days_ahead=7)` | Exactly one "Study group" in the next 7 days |
+| No conflict | same + `find_free_slots` | It starts when *Seminar* ends (10:30), so there is no overlap. Free time tomorrow is now 11:30–17:00 |
+| Approvals | `logs/approval-diagnostics.jsonl` | One new line, an explicit human approval. No other write happened |
+
+**Screenshots:**
+
+| File | Finding in the original | In the repository |
+|---|---|---|
+| `11-c-dialog.png` | Home-relative project path | Path redacted |
+| `12-c-result.png` | Project path; calendar link (its `eid` encodes the account address) | Path and link redacted |
+| `13-c-calendar.png` | None | Unchanged |

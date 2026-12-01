@@ -6,7 +6,7 @@ Deadline Guardian turns an assignment email into a validated, human-approved wor
 Calendar plus a matching Gmail draft to the project partner — through a custom MCP server used by
 Claude Code. Nothing is ever sent or deleted.
 
-> **Status:** Phase 6 in progress — 47 automated tests pass. Elicitation tested: the Claude Code CLI shows the server's approval dialog; the desktop app declines automatically (writes refused, fail closed). Scenarios A and B done (B: 1 draft + 1 event, each approved by Student A in the CLI; nothing sent). Next: Scenario C after approval.
+> **Status:** Phase 6 in progress — 47 automated tests pass. Elicitation tested: the Claude Code CLI shows the server's approval dialog; the desktop app declines automatically (writes refused, fail closed). Scenarios A–C done (B: 1 draft + 1 event; C: 1 event in a verified free slot; every write approved by Student A in the CLI; nothing sent). Next: Scenario D after approval.
 > This README will become the full project report (architecture, setup, results, screenshots).
 
 | Document | Purpose |
