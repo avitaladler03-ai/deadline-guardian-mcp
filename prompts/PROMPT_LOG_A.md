@@ -833,3 +833,103 @@ Update the PRD, decision log, and prompt log. Complete Phase 3 and present the P
 
 Wait for my approval before starting Phase 4. Report concisely in Hebrew.
 ```
+
+## Prompt 13 — 2026-11-30 21:34 (Israel time) — Active
+
+**Outcome:** Phase 4 plan approved (uv dependencies, fresh credentials for a dedicated account, minimal scopes). The agent verified d4218e4 on GitHub, created pyproject.toml (uv link-mode=copy because OneDrive rejects hardlinks), installed dependencies and wrote setup_auth.py.
+
+```text
+I approve the Phase 4 plan for the dedicated Google account.
+
+* I approve installing the required Google API dependencies via uv.
+* Use fresh OAuth credentials and tokens exclusively for the dedicated Google account.
+* Store all credentials and tokens outside the repository in `C:\google_secrets`.
+* Use the minimum required OAuth scopes and verify them through read-only tests.
+* Note that Gmail compose and Calendar events scopes permit broader actions than our intended functionality. Enforce draft-only and approved event creation through the server implementation.
+* Verify the authorized Google account before enabling any write operations.
+* Never expose credentials, tokens, private account details, or sensitive information in the public repository, logs, or screenshots.
+* Do not modify or delete old credentials.
+* Verify that commit d4218e4 has been pushed and record Noa's invitation status.
+
+Guide me through Google Cloud Console one step at a time. Wait for my confirmation after each manual step before continuing.
+Keep responses concise and in Hebrew. All project artifacts must remain in English.
+```
+
+## Prompt 14 — 2026-12-01 17:05 (Israel time) — Active
+
+**Outcome:** Dedicated Google account ready (separate browser profile). The agent gave step 2 (Cloud project) instructions.
+
+```text
+The dedicated Google account is ready, and I have verified access to both Gmail and Google Calendar.
+
+Continue from the current project state. Proceed to manual step 2 of Phase 4: Google Cloud project creation.
+
+Guide me step by step, specifying exactly where to click and what to enter. Wait for my confirmation after each manual step.
+
+Do not repeat completed work, reuse old credentials, or access my personal Google account.
+
+Keep responses concise and in Hebrew.
+```
+
+## Prompt 15 — 2026-12-01 17:14 (Israel time) — Active
+
+**Outcome:** Cloud project deadline-guardian-mcp created under the dedicated account. Step 3 (enable APIs) instructions.
+
+```text
+The Google Cloud project `deadline-guardian-mcp` has been created and selected under the dedicated Google account.
+
+Proceed to manual step 3: enabling the Gmail API and Google Calendar API.
+
+Guide me step by step in Hebrew. Wait for my confirmation before proceeding.
+```
+
+## Prompt 16 — 2026-12-01 17:20 (Israel time) — Active
+
+**Outcome:** Gmail API and Calendar API enabled. Step 4 (consent screen, test user, scopes) instructions.
+
+```text
+Both Gmail API and Google Calendar API are enabled in the dedicated `deadline-guardian-mcp` Google Cloud project.
+
+Proceed to manual step 4: OAuth consent screen configuration and test user setup.
+
+Guide me one step at a time in Hebrew. Do not repeat completed steps. Wait for my confirmation before proceeding to credential creation.
+```
+
+## Prompt 17 — 2026-12-01 17:31 (Israel time) — Active
+
+**Outcome:** Consent screen in Testing mode, dedicated account as the only test user, exactly four scopes. The agent changed setup_auth.py to print the sign-in link instead of opening the default (possibly personal) browser profile.
+
+```text
+The OAuth consent screen is configured in Testing mode, the dedicated Google account is added as a test user, and exactly four scopes are saved:
+
+* gmail.readonly
+* gmail.compose
+* calendar.events
+* calendar.freebusy
+
+All unnecessary scopes have been removed.
+Proceed to manual step 5: create a Desktop OAuth Client and save the credentials JSON in `C:\google_secrets`.
+Guide me step by step in Hebrew. Do not repeat completed steps. Wait for my confirmation before running setup_auth.py.
+```
+
+## Prompt 18 — 2026-12-01 17:35 (Israel time) — Active
+
+**Outcome:** Desktop OAuth client created and its JSON moved to C:\google_secrets. The agent verified name/structure only (one Desktop client of the new project, different from all old L05 clients) and added a --mask option.
+
+```text
+The Desktop OAuth Client has been created, and the new credentials JSON has been moved to `C:\google_secrets`.
+
+Verify the filename without exposing sensitive contents. Proceed with the authentication setup and guide me through the required manual actions in Hebrew.
+```
+
+## Prompt 19 — 2026-12-01 17:40 (Israel time) — Active
+
+**Outcome:** Student A ran setup_auth.py: PASS, account confirmed. The agent's independent masked read-only verification: PASS; security scan clean; Phase 4 documented and committed.
+
+```text
+Authentication completed successfully. RESULT: PASS. I confirm that the authorized account is the correct dedicated Google account.
+
+Proceed with independent read-only verification, security checks, documentation, and the Phase 4 commit.
+
+Report the results in Hebrew and wait for my approval before Phase 5.
+```

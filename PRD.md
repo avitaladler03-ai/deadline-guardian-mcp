@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B invited as collaborator |
-| Status | **v0.5 — approved by the team (§21). Phase 3 complete; implementation starts in Phase 5.** |
+| Status | **v0.5 — approved by the team (§21). Phases 3–4 complete; implementation starts in Phase 5.** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -240,7 +240,7 @@ model, *checking and execution* to code, *approval* to the human.
 | `gmail.readonly` | search, read, draft de-duplication | read only |
 | `gmail.compose` | `drafts.create` | Google would also allow sending with it — **the server exposes no send tool**; the boundary is the tool list |
 | `calendar.events` | `events.list`, `events.insert` | |
-| `calendar.freebusy` | `freebusy.query` | verify in Phase 4; fallback `calendar.readonly` |
+| `calendar.freebusy` | `freebusy.query` | verified in Phase 4 (real read-only call) |
 
 **Dedicated Google account.** The integration uses a separate Google account reserved for demonstrations
 and testing — not the account linked to GitHub and not personal mail. Existing L05 tokens are not reused:

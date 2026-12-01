@@ -1,0 +1,23 @@
+[project]
+name = "deadline-guardian-mcp"
+version = "0.1.0"
+description = "Deadline Guardian: gmail-calendar MCP server (FastMCP, stdio) - drafts only, no send, no delete."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.9,<2",  # FastMCP API as taught in L06 (renamed MCPServer in mcp 2.x)
+    "google-api-python-client>=2.150",
+    "google-auth>=2.35",
+    "google-auth-oauthlib>=1.2",  # used only by setup_auth.py (one-time, manual)
+    "tzdata>=2024.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false
+link-mode = "copy"  # OneDrive-synced folders reject uv's default hardlinks (os error 396)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -6,7 +6,7 @@ Deadline Guardian turns an assignment email into a validated, human-approved wor
 Calendar plus a matching Gmail draft to the project partner — through a custom MCP server used by
 Claude Code. Nothing is ever sent or deleted.
 
-> **Status:** Phase 3 complete (public repository, approved PRD). Next: Phase 4 — Google OAuth setup for a dedicated test account. The server is not implemented yet.
+> **Status:** Phase 4 complete — dedicated Google test account authorised with four minimal scopes (`setup_auth.py`, verified read-only). Next: Phase 5 — server implementation.
 > This README will become the full project report (architecture, setup, results, screenshots).
 
 | Document | Purpose |
