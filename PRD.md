@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B (`katznoa22-hash`) is a collaborator (invitation accepted 2026-12-01, D-34) |
-| Status | **v0.9 — approved by the team (§21). Phases 3–8 complete: Scenarios A–D and E1–E5 pass live; 88 tests pass, also in a fresh clone; capacity bug fixed (D-44). Phase 9 (documentation) in progress; Phase 10 (review and submission) open.** |
+| Status | **v1.0 — approved by the team (§21). Phases 3–9 complete: Scenarios A–D and E1–E5 pass live; 88 tests pass, also in a fresh clone; capacity bug fixed (D-44); README report, `AI_USAGE.md` and `reflection.md` done. Phase 10 (final review and submission) open.** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -432,7 +432,7 @@ write, fail closed. Course materials stay local.
 | 6 Baseline + B | Dec 2–3 | Registration, Scenarios A–D, screenshots; B's cycle (`safety.py`) pulled and integrated | Evidence, her commit — **done Dec 1** (commit `5e674af`, D-37) |
 | 7 Innovation | Dec 3–4 | Scenarios E1–E5 | Evidence — **done Dec 1**, all pass (D-38..D-43) |
 | 8 Integration check | Dec 4–5 | Fresh clone, full tests, fixes | Logs — **done Dec 1** (D-44, D-45) |
-| 9 Docs | Dec 5–6 | README, reflection (students), AI_USAGE, logs | Review — **in progress** (README, AI_USAGE drafted; reflection pending) |
+| 9 Docs | Dec 5–6 | README, reflection (students), AI_USAGE, logs | Review — **done Dec 1** (D-46..D-48) |
 | 10 Review & submit | Dec 6–7 | Red-team review, fresh clone, self-assessment, PDFs; access confirmed | Final checklist |
 
 ## 20. Open questions
@@ -506,3 +506,8 @@ Three smaller findings stay possible future improvements: no explicit `issues` e
 infeasibility, `next_step` not recognising a completed plan, and `"me"` rejected as a plan draft
 recipient by design (D-40, D-42). Fresh-clone check: 88 tests pass, live read-only server check OK
 (D-45). The milestone table records the actual completion dates. Requirements are unchanged.
+
+**Revision v1.0 — 2026-12-01 (documentation complete, Student A):** README rewritten as the project
+report; `AI_USAGE.md` (Claude Code and ChatGPT); the shared `reflection.md` (drafted with ChatGPT's help,
+reviewed and approved by both students); the `/mcp` screenshot added (D-46..D-48). Requirements are
+unchanged; Phase 10 (final audit, clean clone, submission) remains.

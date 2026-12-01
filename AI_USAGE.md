@@ -14,10 +14,11 @@ those conversations are not recorded in this repository.
 | Claude model `claude-opus-5-5` | The model behind every recorded Claude Code session in this project | — |
 | A separate Claude Code subagent | One independent five-role review of PRD v0.2 (D-04) | Requested by Student A |
 | Claude Code CLI as the **MCP host under test** | Running the live scenarios A–E5 against our own server | Student A |
-| **ChatGPT** (OpenAI) | Guidance, troubleshooting, and preparing and refining prompts that we then gave to Claude Code | The students |
+| **ChatGPT** (OpenAI) | Guidance, troubleshooting, preparing and refining prompts that we then gave to Claude Code, and drafting our shared reflection from our documented project activities | The students |
 
 ChatGPT did not write files in the repository, run commands or touch the Google account; everything in
-the repository was produced through Claude Code and reviewed by us. No other AI tool was used.
+the repository was written through Claude Code and reviewed by us (the reflection text drafted with
+ChatGPT was inserted by Claude Code unchanged, after our approval). No other AI tool was used.
 
 ## 2. What the AI did and what we did
 
@@ -30,11 +31,11 @@ the repository was produced through Claude Code and reviewed by us. No other AI 
 | Live demos | Acted as the agent being tested | Student A approved or declined every write in the server's dialog; Student B wrote and sent the two demo emails from her own Gmail |
 | Evidence | Read transcripts and approval logs, verified results read-only, redacted personal data in screenshots | The students took every screenshot from the real runs; nothing in `docs/DEMO_RESULTS.md` is simulated |
 | Git | Prepared commits and ran `git commit` / `git push` only after explicit approval in chat; commits carry a `Co-Authored-By: Claude` line | Each student's commits are under her own GitHub identity (D-35) |
-| Reflection | — (we asked the AI only for guiding questions) | `reflection.md` is written by the students themselves |
+| Reflection | Claude Code gave guiding questions and the file structure, and inserted our approved text unchanged; ChatGPT helped us draft the text from our documented project activities | We reviewed and approved the shared reflection; its content is ours |
 
 ## 3. Prompt logs
 
-- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 76 prompts, numbered, with date and time.
+- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 78 prompts, numbered, with date and time.
 - [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md): Student B's 5 prompts.
 
 English prompts are copied verbatim from the session transcripts; Hebrew prompts are given as an

@@ -9,8 +9,8 @@ Nothing is ever sent, edited or deleted.
 
 > **Status (2026-12-01):** all classroom scenarios (A–D) and all five advanced scenarios (E1–E5) were
 > run live and pass; **88 automated tests** pass, also in a fresh clone; one bug found in live testing
-> was fixed with regression tests. Remaining before submission: the students' `reflection.md` and the
-> PDF report (see [Known limitations](#13-known-limitations-and-future-improvements)).
+> was fixed with regression tests. Documentation is complete, including [reflection.md](reflection.md)
+> and [AI_USAGE.md](AI_USAGE.md). Remaining: the final review and the individual PDF submission in Moodle.
 
 ## Contents
 
@@ -149,7 +149,7 @@ Then start the CLI in default permission mode, so Claude Code also asks before e
 claude --permission-mode default
 ```
 
-In the CLI, `/mcp` must show `gmail-calendar` connected with 7 tools. This registration matches the one used for all demos (read back with `claude mcp get`); the command was
+In the CLI, `/mcp` must show `gmail-calendar` connected with 7 tools and 1 prompt (screenshot 23). This registration matches the one used for all demos (read back with `claude mcp get`); the command was
 not re-run in the integration check because it changes the local configuration.
 
 **Use the CLI for writes.** The Claude desktop app (Code tab) declares MCP elicitation but showed no
@@ -239,16 +239,16 @@ draft and event IDs, local paths) is covered with solid boxes; unredacted origin
 the repository, and `tests/test_screenshots.py` rejects any image not listed with its hash in
 [screenshots/REVIEWED.sha256](screenshots/REVIEWED.sha256).
 
-**The required views — the connected server, the request, the result.** Screenshot 01 shows the
-server connected with its seven tools (confirmed in the Claude desktop app); a screenshot of the
-`/mcp` screen itself is not in the repository yet.
+**The three required views — `/mcp`, the request, the result.** Screenshot 23 is the CLI's `/mcp`
+screen (local paths redacted); screenshot 01 shows the same server confirmed in the desktop app.
 
-| Server connected, 7 tools | Request: the server's approval dialog | Result in Gmail | Result in Calendar |
+| `/mcp`: connected, 7 tools · 1 prompt | Request: the server's approval dialog | Result in Gmail | Result in Calendar |
 |---|---|---|---|
-| ![server connected](screenshots/01-mcp-connected.png) | ![dialog](screenshots/07-b-draft-dialog.png) | ![draft](screenshots/09-b-gmail-drafts.png) | ![event](screenshots/10-b-calendar.png) |
+| ![/mcp](screenshots/23-mcp-connected.png) | ![dialog](screenshots/07-b-draft-dialog.png) | ![draft](screenshots/09-b-gmail-drafts.png) | ![event](screenshots/10-b-calendar.png) |
 
 | Topic | Files |
 |---|---|
+| Server connected | [23](screenshots/23-mcp-connected.png) (`/mcp` in the CLI), [01](screenshots/01-mcp-connected.png) (desktop app) |
 | Scenario A | [02](screenshots/02-scenario-a.png) |
 | Approval channel tests | [03](screenshots/03-elicitation-probe.png), [04](screenshots/04-desktop-retest.png), [05](screenshots/05-cli-retest.png), [05b](screenshots/05b-cli-declined.png) |
 | Scenario B | [06](screenshots/06-b-event-dialog.png), [07](screenshots/07-b-draft-dialog.png), [08](screenshots/08-b-result.png), [09](screenshots/09-b-gmail-drafts.png), [10](screenshots/10-b-calendar.png) |
@@ -299,16 +299,16 @@ in the same clone, with her own Git identity and her own verified GitHub sign-in
 
 | Document | Purpose |
 |---|---|
-| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (76) |
+| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (78) |
 | [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md) | Student B's numbered real prompts (5) |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-46) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-48) |
 | [AI_USAGE.md](AI_USAGE.md) | AI-usage declaration |
 | [PRD.md](PRD.md) | Requirements, architecture, traceability, review log |
 | [docs/DEMO_RESULTS.md](docs/DEMO_RESULTS.md) · [docs/DEMO_RUNBOOK_CLI.md](docs/DEMO_RUNBOOK_CLI.md) | Real results and the demo procedure |
 | [docs/ELICITATION_TESTS.md](docs/ELICITATION_TESTS.md) | Approval channel: desktop app vs. CLI |
 | [docs/INTEGRATION_CHECK.md](docs/INTEGRATION_CHECK.md) | Fresh-clone and live read-only check |
 | [docs/HANDOFF_STUDENT_B.md](docs/HANDOFF_STUDENT_B.md) · [docs/EMAIL_TEMPLATES_E1_E4.md](docs/EMAIL_TEMPLATES_E1_E4.md) | Student B's task and the demo emails |
-| `reflection.md` | The students' reflection (written by the students themselves; not yet in the repository) |
+| [reflection.md](reflection.md) | Our shared reflection in the four L06 sections (drafted with ChatGPT's help, reviewed and approved by both students) |
 
 ## 13. Known limitations and future improvements
 
