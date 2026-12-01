@@ -239,12 +239,33 @@ draft and event IDs, local paths) is covered with solid boxes; unredacted origin
 the repository, and `tests/test_screenshots.py` rejects any image not listed with its hash in
 [screenshots/REVIEWED.sha256](screenshots/REVIEWED.sha256).
 
+### 10.1 Proof of a successful run in Gmail and Google Calendar
+
+**Gmail: the draft created by the server (Scenario B).** Saved as a draft, never sent; the recipient
+address is redacted.
+
+![Gmail draft "L06 test" created through the MCP server](screenshots/09-b-gmail-drafts.png)
+
+**Google Calendar: the event created by the server (Scenario B).** "MCP works", Tuesday 1 December 2026,
+22:28 Israel time.
+
+![Google Calendar event "MCP works" created through the MCP server](screenshots/10-b-calendar.png)
+
+**Google Calendar: the event placed in a verified free slot (Scenario C).** "Study group" 10:30–11:30,
+directly after the existing Seminar, with no overlap.
+
+![Google Calendar event "Study group" created after find_free_slots](screenshots/13-c-calendar.png)
+
+### 10.2 The three required views
+
 **The three required views — `/mcp`, the request, the result.** Screenshot 23 is the CLI's `/mcp`
 screen (local paths redacted); screenshot 01 shows the same server confirmed in the desktop app.
 
 | `/mcp`: connected, 7 tools · 1 prompt | Request: the server's approval dialog | Result in Gmail | Result in Calendar |
 |---|---|---|---|
 | ![/mcp](screenshots/23-mcp-connected.png) | ![dialog](screenshots/07-b-draft-dialog.png) | ![draft](screenshots/09-b-gmail-drafts.png) | ![event](screenshots/10-b-calendar.png) |
+
+### 10.3 All screenshots
 
 | Topic | Files |
 |---|---|
@@ -299,9 +320,9 @@ in the same clone, with her own Git identity and her own verified GitHub sign-in
 
 | Document | Purpose |
 |---|---|
-| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (80) |
+| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (82) |
 | [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md) | Student B's numbered real prompts (5) |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-49) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-51) |
 | [AI_USAGE.md](AI_USAGE.md) | AI-usage declaration |
 | [PRD.md](PRD.md) | Requirements, architecture, traceability, review log |
 | [docs/DEMO_RESULTS.md](docs/DEMO_RESULTS.md) · [docs/DEMO_RUNBOOK_CLI.md](docs/DEMO_RUNBOOK_CLI.md) | Real results and the demo procedure |

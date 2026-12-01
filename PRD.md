@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B (`katznoa22-hash`) is a collaborator (invitation accepted 2026-12-01, D-34) |
-| Status | **v1.0 — approved by the team (§21). Phases 3–9 complete: Scenarios A–D and E1–E5 pass live; 88 tests pass, also in a fresh clone; capacity bug fixed (D-44); README report, `AI_USAGE.md` and `reflection.md` done. Phase 10 (final review and submission) open.** |
+| Status | **v1.1 — approved by the team (§21). Phases 3–9 complete: Scenarios A–D and E1–E5 pass live; 88 tests pass, also in a fresh clone; capacity bug fixed (D-44); README report, `AI_USAGE.md` and `reflection.md` done. Phase 10 (final review and submission) open.** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -76,7 +76,7 @@ integration; recurring events.
 ## 7. Requirements and their sources
 
 Classes: **OR** official (Moodle, as relayed by the team) · **OS** proposed wording on the L06 slide
-"Assignment 3" (marked by the lecturer as a proposal) · **GF** grader feedback on Assignment 01 ·
+"Assignment 3" (marked by the lecturer as a proposal) · **GF** grader feedback on Assignment 01 (recommendations, not requirements of this assignment) ·
 **CR** L06 classroom baseline · **TR** team-selected · **NFR** quality. Traceability: §17.
 
 ### 7.1 Official and lecturer-derived requirements
@@ -85,11 +85,11 @@ Classes: **OR** official (Moodle, as relayed by the team) · **OS** proposed wor
 |---|---|---|
 | OR-1 | A completely new GitHub repository, for Assignment 03 only (not mixed with earlier work) | OR |
 | OR-2 | The complete project is uploaded to GitHub | OR |
-| OR-3 | Individual or pair; **every** member connects to the repository and contributes | OR |
+| OR-3 | Individual or pair; **every** member connects to the repository and contributes ("יש לוודא כי כל אחד מחברי הפרוייקט מתחבר ריפוזיטורי ותורם לפרוייקט"); no separate computers, separate clones or minimum number of commits are required | OR |
 | OR-4 | Repository accessible to the lecturer (rmisegal@gmail.com) or public; inaccessible at the deadline = grade 0 | OR |
 | OR-5 | The project creates a **real** Gmail draft | OR |
 | OR-6 | The project creates a **real** Google Calendar event | OR |
-| OR-7 | README contains **authentic screenshots of Gmail and Google Calendar** showing success | OR |
+| OR-7 | README contains **authentic screenshots of Gmail and Google Calendar** showing success ("הריפוזיטורי חייב להכיל README עם צילומי מסך של GMAIL ושל לוח השנה להראות כי ריצת הפרוייקט הצלחה"); embedded in README §10.1 | OR |
 | OR-8 | The repository contains a PRD | OR |
 | OR-9 | Each student submits the report file **individually** in Moodle | OR |
 | OR-10 | Unique 8-character group ID without spaces (`noavital`) | OR |
@@ -511,3 +511,8 @@ recipient by design (D-40, D-42). Fresh-clone check: 88 tests pass, live read-on
 report; `AI_USAGE.md` (Claude Code and ChatGPT); the shared `reflection.md` (drafted with ChatGPT's help,
 reviewed and approved by both students); the `/mcp` screenshot added (D-46..D-48). Requirements are
 unchanged; Phase 10 (final audit, clean clone, submission) remains.
+
+**Revision v1.1 — 2026-12-01 (Student A):** OR-3 now quotes the lecturer's exact wording; it is fully
+met (both students connected with their own authenticated GitHub accounts and contributed; both worked
+on the same computer, D-35). GF items are labelled as recommendations from the Assignment-01 grader
+feedback, not requirements of this assignment (D-50).

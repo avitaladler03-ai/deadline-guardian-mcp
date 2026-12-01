@@ -1948,3 +1948,49 @@ Wait for me to provide the official Moodle assignment instructions and Word subm
 
 Communicate in Hebrew.
 ```
+
+## Prompt 81 — 2026-12-01 22:40 (Israel time) — Active
+
+**Outcome:** OR-3 was reassessed on the lecturer's exact wording and marked fully met, with the shared-computer setup still disclosed. The checklist in `docs/FINAL_AUDIT.md` now separates official requirements (OR) from the lecturer's proposed deliverables (OS), the classroom baseline (CR) and the Assignment-01 grader recommendations (GF); PRD v1.1 and D-50 record this. GF-3's "pull" part is reported as not separately recorded rather than claimed. The self-assessment was reconsidered without automatic deductions for declared AI use or the supplementary screenshot 22a. Changes presented before committing.
+
+```text
+Before preparing the submission document, reassess GF-3 based on the lecturer's exact written requirement:
+"יש לוודא כי כל אחד מחברי הפרוייקט מתחבר ריפוזיטורי ותורם לפרוייקט."
+Both students connected to the repository using their own authenticated GitHub accounts and made genuine, documented contributions.
+The quoted requirement does not explicitly require separate computers, separate clones, individual pull operations, or a minimum number of commits.
+Please:
+
+1. Reassess GF-3 based on the exact wording. Mark it as fully satisfied unless another explicit requirement contradicts this interpretation.
+2. Preserve the factual disclosure that both students worked on the same computer.
+3. Correct the relevant documentation, including FINAL_AUDIT.md and PRD.md.
+4. Reconsider the suggested self-assessment grade. Do not automatically deduct points for extensive AI usage or for a missing supplementary screenshot beyond the three mandatory screenshots.
+5. Clearly distinguish official requirements from additional recommendations.
+6. Present the proposed changes and revised grade before committing.
+
+Do not modify application code, repeat tests or demonstrations, or create additional screenshots.
+Communicate in Hebrew.
+```
+
+## Prompt 82 — 2026-12-01 22:42 (Israel time) — Active
+
+**Outcome:** OR-7 was checked on its exact wording: the Gmail and Calendar screenshots were embedded but small inside a table, so README §10.1 now shows `09-b-gmail-drafts.png`, `10-b-calendar.png` and `13-c-calendar.png` directly at full width (existing reviewed screenshots only). The checklist (OR-7), PRD and D-51 were updated, and all approved documentation changes (including D-50 and Prompts 81–82) were committed and pushed as `avitaladler03-ai`; the repository was verified clean and in sync.
+
+```text
+I approve the proposed documentation changes and the revised assessment of OR-3.
+
+Before committing, verify one additional official requirement from the lecturer:
+
+"הריפוזיטורי חייב להכיל README עם צילומי מסך של GMAIL ושל לוח השנה להראות כי ריצת הפרוייקט הצלחה."
+
+Verify that actual Gmail and Google Calendar result screenshots are embedded and visibly displayed directly inside README.md, rather than merely linked.
+
+If necessary, embed the existing reviewed and redacted screenshots. Report their filenames and README section.
+
+Update the official requirements checklist accordingly.
+
+Then commit and push all approved documentation changes and verify that the repository is clean and synchronized.
+
+Do not modify application code, repeat tests or demonstrations, or take new screenshots.
+
+Communicate in Hebrew.
+```

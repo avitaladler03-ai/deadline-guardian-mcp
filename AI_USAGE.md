@@ -35,7 +35,7 @@ ChatGPT was inserted by Claude Code unchanged, after our approval). No other AI 
 
 ## 3. Prompt logs
 
-- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 80 prompts, numbered, with date and time.
+- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 82 prompts, numbered, with date and time.
 - [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md): Student B's 5 prompts.
 
 English prompts are copied verbatim from the session transcripts; Hebrew prompts are given as an
