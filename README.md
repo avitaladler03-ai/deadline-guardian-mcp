@@ -320,9 +320,9 @@ in the same clone, with her own Git identity and her own verified GitHub sign-in
 
 | Document | Purpose |
 |---|---|
-| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (82) |
+| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (87) |
 | [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md) | Student B's numbered real prompts (5) |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-51) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-52) |
 | [AI_USAGE.md](AI_USAGE.md) | AI-usage declaration |
 | [PRD.md](PRD.md) | Requirements, architecture, traceability, review log |
 | [docs/DEMO_RESULTS.md](docs/DEMO_RESULTS.md) · [docs/DEMO_RUNBOOK_CLI.md](docs/DEMO_RUNBOOK_CLI.md) | Real results and the demo procedure |

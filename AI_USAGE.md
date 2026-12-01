@@ -2,9 +2,9 @@
 
 Group `noavital` · Avital Adler (Student A) · Noa Katz (Student B) · Assignment 03
 
-We used generative AI extensively and openly in this project. The Claude Code part of this declaration
-is based on our prompt logs and the Claude Code session records. The ChatGPT part is our own statement:
-those conversations are not recorded in this repository.
+We used generative AI tools openly throughout this project. The Claude Code part of this declaration
+is based on our prompt logs and session records; the ChatGPT part is our own statement, as those
+conversations are not part of this repository.
 
 ## 1. Tools
 
@@ -14,11 +14,9 @@ those conversations are not recorded in this repository.
 | Claude model `claude-opus-5-5` | The model behind every recorded Claude Code session in this project | — |
 | A separate Claude Code subagent | One independent five-role review of PRD v0.2 (D-04) | Requested by Student A |
 | Claude Code CLI as the **MCP host under test** | Running the live scenarios A–E5 against our own server | Student A |
-| **ChatGPT** (OpenAI) | Guidance, troubleshooting, preparing and refining prompts that we then gave to Claude Code, and drafting our shared reflection from our documented project activities | The students |
+| **ChatGPT** (OpenAI) | Guidance, troubleshooting, prompt refinement, and assistance with documentation and reflection drafting. | The students |
 
-ChatGPT did not write files in the repository, run commands or touch the Google account; everything in
-the repository was written through Claude Code and reviewed by us (the reflection text drafted with
-ChatGPT was inserted by Claude Code unchanged, after our approval). No other AI tool was used.
+ChatGPT had no access to the repository, the terminal or the Google account. No other AI tool was used.
 
 ## 2. What the AI did and what we did
 
@@ -31,19 +29,19 @@ ChatGPT was inserted by Claude Code unchanged, after our approval). No other AI 
 | Live demos | Acted as the agent being tested | Student A approved or declined every write in the server's dialog; Student B wrote and sent the two demo emails from her own Gmail |
 | Evidence | Read transcripts and approval logs, verified results read-only, redacted personal data in screenshots | The students took every screenshot from the real runs; nothing in `docs/DEMO_RESULTS.md` is simulated |
 | Git | Prepared commits and ran `git commit` / `git push` only after explicit approval in chat; commits carry a `Co-Authored-By: Claude` line | Each student's commits are under her own GitHub identity (D-35) |
-| Reflection | Claude Code gave guiding questions and the file structure, and inserted our approved text unchanged; ChatGPT helped us draft the text from our documented project activities | We reviewed and approved the shared reflection; its content is ours |
+| Reflection | AI-assisted drafting and editing based on our documented project activities, decisions, and learning outcomes. | Reviewed, personalised and approved by both students; we are responsible for its content |
 
 ## 3. Prompt logs
 
-- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 82 prompts, numbered, with date and time.
+- [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md): Student A's 87 prompts, numbered, with date and time.
 - [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md): Student B's 5 prompts.
 
 English prompts are copied verbatim from the session transcripts; Hebrew prompts are given as an
 English translation and labelled as such. Nothing is reconstructed from memory. E-mail addresses are
 omitted. Prompts that were later replaced are kept and marked *Superseded*.
 
-Some prompts were prepared or refined with ChatGPT before we sent them. The logs record each prompt
-exactly as it was sent to Claude Code; the ChatGPT conversations themselves are not part of the logs.
+Some prompts were refined with ChatGPT before we sent them; the logs record each prompt exactly as it
+was sent to Claude Code.
 
 ## 4. How we checked the AI's work
 

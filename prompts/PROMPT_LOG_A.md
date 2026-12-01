@@ -1994,3 +1994,105 @@ Do not modify application code, repeat tests or demonstrations, or take new scre
 
 Communicate in Hebrew.
 ```
+
+## Prompt 83 — 2026-12-01 22:50 (Israel time) — Active
+
+**Outcome:** Read-only compliance check against the L06 instructions: every Python file under 150 lines (largest `safety.py`, 147); stdio, FastMCP, uv, Asia/Jerusalem, `GOOGLE_PRIVATE_DIR`, no browser in the server, short English tool descriptions, the six classroom tools plus `validate_plan`, README install and run instructions all confirmed. The new token for a dedicated account (instead of reusing the L05 token) is a documented deviation. No repository gap; only the PDF/Moodle items remain. No files changed.
+
+```text
+Perform one final read-only compliance check against the original L06 lecturer instructions.
+Specifically verify:
+
+* Whether each Python file contains fewer than 150 lines. Report filenames and line counts for any exceptions.
+* Local MCP server using stdio transport.
+* Official MCP Python SDK (FastMCP).
+* UV dependency management.
+* Asia/Jerusalem timezone.
+* GOOGLE_PRIVATE_DIR environment variable.
+* Reuse of existing Google credentials.
+* The MCP server never opens a browser.
+* Short English descriptions for all tools.
+* All six original classroom tools are present, with validate_plan as an additional project extension.
+* README includes installation and execution instructions.
+* All 13 submission deliverables are present.
+
+Distinguish classroom exercise requirements, verbal instructions, official Moodle requirements, and optional recommendations.
+Preserve the factual disclosure regarding the shared computer and separate GitHub identities.
+Do not modify any files, run live demonstrations, repeat automated tests, create screenshots, commit, or push.
+Only report actual compliance gaps, if any, and whether they require action before submission.
+Communicate in Hebrew.
+```
+
+## Prompt 84 — 2026-12-01 23:11 (Israel time) — Active
+
+**Outcome:** `reflection.md` revised into a natural first-person plural voice using only events recorded in the logs and results; ChatGPT references removed from the reflection itself, disclosure kept in `AI_USAGE.md`. Presented for both students' review; nothing committed.
+
+```text
+Review reflection.md and the AI usage declaration.
+
+Ensure the reflection uses a natural first-person plural student voice, accurately reflecting our actual experience, decisions, challenges, and learning throughout the project.
+
+Remove redundant references to ChatGPT's involvement from the reflection itself. Keep a concise and accurate disclosure of AI-assisted drafting and editing in AI_USAGE.md.
+
+Do not invent personal experiences or claim independent authorship of AI-generated text.
+
+Present the revised reflection for both students to review, personalize, and approve before committing.
+
+Do not modify application code or historical prompt logs.
+
+Communicate in Hebrew.
+```
+
+## Prompt 85 — 2026-12-01 23:14 (Israel time) — Active
+
+**Outcome:** The complete revised reflection and the AI-usage disclosure were shown for review; nothing changed or committed.
+
+```text
+Show me the complete revised reflection.md and the updated AI usage disclosure so both students can review and personalize the final wording before approval.
+
+Do not commit or push yet.
+```
+
+## Prompt 86 — 2026-12-01 23:15 (Israel time) — Active
+
+**Outcome:** `AI_USAGE.md` made more concise with the students' wording for the ChatGPT tool row and the Reflection row; the students' approval was marked as pending until given. Shown before committing.
+
+```text
+Keep the revised reflection.md unchanged, subject to both students' final approval.
+
+Make the AI_USAGE.md disclosure more concise and professional.
+
+In the ChatGPT tools table, use:
+"Guidance, troubleshooting, prompt refinement, and assistance with documentation and reflection drafting."
+
+In the Reflection row, use:
+"AI-assisted drafting and editing based on our documented project activities, decisions, and learning outcomes."
+
+Keep the disclosure accurate and transparent. Only state that both students reviewed, personalised and approved the final reflection after both have actually done so.
+
+Avoid redundant explanations of the same AI assistance.
+
+Do not modify application code or historical prompt logs.
+
+Show the final changes before committing and pushing.
+
+Communicate in Hebrew.
+```
+
+## Prompt 87 — 2026-12-01 23:19 (Israel time) — Active
+
+**Outcome:** Both students' approval recorded in `AI_USAGE.md`; Prompts 83–87 appended; D-52 added; final documentation committed and pushed as `avitaladler03-ai`; repository verified public, clean and in sync.
+
+```text
+Both students have reviewed and approved the final reflection and the updated AI_USAGE.md disclosure.
+
+Replace the pending approval statement with the confirmed approval statement.
+
+Finalize the documentation, append the latest instructions to the prompt log, and perform the final commit and push.
+
+Verify that the repository remains public, clean, synchronized with origin/main, and that its URL is unchanged.
+
+Do not modify application code, rerun tests, or repeat demonstrations.
+
+Report the final commit hash and repository status in Hebrew.
+```

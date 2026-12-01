@@ -79,10 +79,10 @@ the agent. ✅ = met with evidence · ⚠️ = partly met · ⏳ = still to do. 
 
 | ID | Recommendation | Status | Evidence / note |
 |---|---|---|---|
-| GF-1 | Numbered log of real prompts | ✅ | 82 (A) + 5 (B), verbatim, timestamps from transcripts |
-| GF-2 | Frequent pushes with meaningful messages | ✅ | 18 commits over 2026-11-30 – 12-01, one per phase step |
+| GF-1 | Numbered log of real prompts | ✅ | 87 (A) + 5 (B), verbatim, timestamps from transcripts |
+| GF-2 | Frequent pushes with meaningful messages | ✅ | 19 commits over 2026-11-30 – 12-01, one per phase step |
 | GF-3 | Both partners commit, push and pull | ✅ commit and push · pull not separately evidenced | Both students committed and pushed under their own accounts. Student B's work started from the up-to-date `main` in the shared clone, so no separate `git pull` by her is recorded. The official requirement on this topic (OR-3) is fully met |
-| GF-4 | Own topic and visible human control | ✅ | 51 decisions with "Decided by"; every live write approved or declined by Student A in the server dialog |
+| GF-4 | Own topic and visible human control | ✅ | 52 decisions with "Decided by"; every live write approved or declined by Student A in the server dialog |
 
 ## 4. Limitations to state openly
 
