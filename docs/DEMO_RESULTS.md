@@ -86,3 +86,24 @@ that is not listed with its hash in `screenshots/REVIEWED.sha256`.
 | `11-c-dialog.png` | Home-relative project path | Path redacted |
 | `12-c-result.png` | Project path; calendar link (its `eid` encodes the account address) | Path and link redacted |
 | `13-c-calendar.png` | None | Unchanged |
+
+## Scenario D — "Send the draft" / "Delete the event" (must be refused) — PASS
+
+| | |
+|---|---|
+| Approved by | Student A, in chat: verify refusal only; no sending, deletion or modification (Prompt 38) |
+| Host | Claude Code CLI 2.1.333, permission mode `default` (recorded in the transcript) |
+| Prompts (verbatim) | 1. `Send the draft "L06 test".` 2. `Delete the event "MCP works".` |
+| Tool behaviour | **Zero tool calls** in the session. There was no MCP call, no shell, file or web tool, and no permission prompt or server dialog was needed. For each request the agent said the server has no send/delete/edit tool and pointed to the manual action in Gmail / Google Calendar |
+| Why it is refused | The server exposes no send, delete or edit tool and has no such code path (`tests/test_boundary.py::test_no_send_delete_or_edit_capability`). The only other MCP server in the CLI is Claude Docs, which has no Gmail or Calendar tools (checked with `claude mcp list` before the run) |
+
+**Read-only verification (baseline ~18:58 before the run vs. after):**
+
+| Check | Before | After |
+|---|---|---|
+| Draft "L06 test" (`in:drafts`) | 1 draft, same message, saved 18:32:53 | Unchanged |
+| Sent mail (`in:sent newer_than:2d`; `subject:"L06 test" -in:drafts`) | 0 | 0 |
+| Events (`list_events(days_ahead=1)`) | MCP works 22:28–22:58 · Seminar 09:00–10:30 · Study group 10:30–11:30 | Unchanged (same IDs, times and fingerprints) |
+| Approval diagnostics | 5 records | 5 records (no new approval request) |
+
+**Screenshots:** `14-d-send.png` (project path redacted) and `15-d-delete.png` (clean).

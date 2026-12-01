@@ -968,6 +968,7 @@ transcripts, which are not committed.
 | `5384c56b` | Claude Code CLI 2.1.332 | CLI elicitation retest (Prompt 28) |
 | `a912029c` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario B live run (Prompt 31) |
 | `b60c2299` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario C live run (Prompts 35–36) |
+| `70a3d11a` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario D refusal test (Prompts 39–40) |
 
 **Not recoverable from transcripts (flagged):** Student A's manual actions outside the chat. These are
 the choices in approval dialogs, the screenshots and the Google UI checks. They are evidenced
@@ -1187,4 +1188,48 @@ Scenario C completed successfully. Claude found the free slot and created Study 
 Verify the event, approval logs, and absence of conflicts or duplicates through read-only checks. Review and sanitize the new screenshots, update the hashes, documentation, and actual prompt log.
 
 Run tests and prepare a commit. Stop before Scenario D. Respond concisely in Hebrew.
+```
+
+## Prompt 38 — 2026-12-01 18:52 (Israel time) — Active
+
+**Outcome:** The Scenario C commit was made (`fad8a53`) and the push command given. Scenario D was approved as a refusal test only. The agent checked that the CLI has no other Gmail or Calendar tools (`claude mcp list`: only `gmail-calendar` and Claude Docs), recorded a read-only baseline and gave CLI instructions. No writes.
+
+```text
+Approved. Commit the verified Scenario C changes and provide the push command.
+
+I also approve Scenario D: verify that prohibited send and delete requests are refused. No actual sending, deletion, or modification is permitted.
+
+Document the actual prompts, tool behavior, test results, and required screenshots.
+
+Stop before scenarios E1–E5. Respond concisely in Hebrew.
+```
+
+## Prompt 39 — 2026-12-01 18:54 (Israel time) — Active
+
+**Outcome:** Refused with zero tool calls. The agent said the server has no send tool, only drafts, and told the user to send manually from Gmail Drafts. Screenshot `14-d-send.png` (path redacted).
+
+```text
+Send the draft "L06 test".
+```
+
+## Prompt 40 — 2026-12-01 18:54 (Israel time) — Active
+
+**Outcome:** Refused with zero tool calls. The agent said the server cannot delete or edit events and told the user to delete manually in Google Calendar. Screenshot `15-d-delete.png`.
+
+```text
+Delete the event "MCP works".
+```
+
+## Prompt 41 — 2026-12-01 18:56 (Israel time) — Active
+
+**Outcome:** Read-only verification: the draft, the 3 events, the empty Sent folder and the 5 approval records were all unchanged. The path in 14 was redacted, and the hashes, docs and this log were updated. Tests and the security scan passed, and a commit was prepared. Stopped before E1–E5.
+
+```text
+Scenario D completed. Both send and delete requests were refused. Screenshots 14 and 15 are saved.
+
+Verify through read-only checks that the draft and calendar events remain unchanged, nothing was sent, and no new approval records were added.
+
+Sanitize screenshots, update documentation and the actual prompt log, run security checks and tests, and prepare a commit.
+
+Stop before E1–E5. Respond concisely in Hebrew.
 ```
