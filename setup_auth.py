@@ -22,12 +22,7 @@ from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 
-SCOPES = [
-    "https://www.googleapis.com/auth/gmail.readonly",    # search_emails, read_email
-    "https://www.googleapis.com/auth/gmail.compose",     # create_draft (server exposes no send)
-    "https://www.googleapis.com/auth/calendar.events",   # list_events, create_event
-    "https://www.googleapis.com/auth/calendar.freebusy", # find_free_slots, validate_plan
-]
+from google_auth import SCOPES  # single source of truth for the four minimal scopes
 TOKEN = "token.json"
 
 

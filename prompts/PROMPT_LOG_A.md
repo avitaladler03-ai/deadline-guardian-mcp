@@ -933,3 +933,21 @@ Proceed with independent read-only verification, security checks, documentation,
 
 Report the results in Hebrew and wait for my approval before Phase 5.
 ```
+
+## Prompt 20 — 2026-12-01 17:43 (Israel time) — Active
+
+**Outcome:** Phase 5 approved. The agent implemented the server (7 tools, 1 prompt, 9 modules < 150 lines) with approval gate, plan binding, idempotency and enforced write order; safety.py left as a stub for Student B. 41 automated tests (unit, mocked integration, stdio protocol) pass; live read-only checks (test_server.py, validate_plan) pass; no live writes.
+
+```text
+Phase 4 push completed successfully.
+
+I approve Phase 5. Implement the MCP server according to the approved PRD, including all seven tools, deterministic plan validation, approval gates, duplicate prevention, partial-failure recovery, and security tests.
+
+Follow the lecturer's requirements and keep Python files under 150 lines.
+
+Run automated tests before any live write operations. Preserve Noa's planned contribution to safety.py and its tests.
+
+Document implementation decisions and actual prompts. Keep all artifacts in English and responses concise in Hebrew.
+
+Wait for my approval before live Gmail or Calendar write tests.
+```

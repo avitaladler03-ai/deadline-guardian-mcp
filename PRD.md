@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B invited as collaborator |
-| Status | **v0.5 — approved by the team (§21). Phases 3–4 complete; implementation starts in Phase 5.** |
+| Status | **v0.6 — approved by the team (§21). Phases 3–5 complete (server implemented and tested; no live writes yet).** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -216,6 +216,8 @@ suggestion of a *seventh, read-only tool for your own domain*.
                ▼
  gmail-calendar server  (uv run server.py · no LLM inside)
    server.py ........... registration of 7 tools + 1 prompt (FastMCP)
+   actions.py .......... tool behaviour: approval, binding, write order, error handling
+   plan_model.py ....... Plan, plan_id, canonical values
    gmail_tools.py ...... search / read / draft (+ draft idempotency)
    calendar_tools.py ... list / free slots / create event (+ fingerprints)
    planning.py ......... validate_plan rules (pure functions, injectable clock)
@@ -480,3 +482,7 @@ a full history scan and explicit approval (§16).
 public-release audit of all tracked files, commit metadata and Git history (no credentials, tokens,
 private emails, student IDs, personal paths or course materials found). The lecturer needs no
 invitation; Student B is invited as a collaborator to push directly. A release audit precedes every push.
+
+**Revision v0.6 — 2026-12-01 (implementation, Phase 5):** components `actions.py` and `plan_model.py`
+added to keep files under 150 lines; the write order (draft last) is enforced by the server; a no-op
+re-run asks for no approval. Requirements unchanged. See `docs/DECISIONS.md` D-18..D-23.
