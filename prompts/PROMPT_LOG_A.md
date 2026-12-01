@@ -1273,3 +1273,22 @@ Prepare the exact initial prompt Noa should use in Claude Code on her own comput
 
 Stop before E1–E5. Respond concisely in Hebrew.
 ```
+
+## Prompt 45 — 2026-12-01 19:44 (Israel time) — Active
+
+**Outcome:** Back as Student A after Student B's session (her Prompts 1–5 are in `prompts/PROMPT_LOG_B.md`). The repository identity was confirmed as Student A; `git pull origin main` was already up to date (Student B committed in the same local clone); 86 tests passed; Student B's commit `5e674af` was confirmed present. Her missing Prompt 5 was added to her log, a remaining-tasks checklist was prepared and the E1/E4 templates were shown with sending steps. Nothing was sent, created, committed or pushed.
+
+```text
+Continue as Student A (Avital).
+
+1. Verify that the active Git identity is avitaladler03-ai.
+2. Run git pull origin main.
+3. Run uv run pytest -q and report the results.
+4. Verify that Student B's implementation is present locally.
+5. Add the missing fifth instruction to PROMPT_LOG_B.md using the actual prompt and timestamp, if available.
+6. Review the existing assignment guide and prepare a checklist of all remaining tasks before submission.
+7. Show me the exact E1 and E4 email templates, including subjects and bodies, and explain how Noa should send them.
+
+Do not send any emails, create calendar events, commit, or push without my explicit approval.
+Communicate in Hebrew and guide me step by step.
+```
