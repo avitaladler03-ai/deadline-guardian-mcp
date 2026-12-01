@@ -10,10 +10,12 @@ DG_APPROVAL_MODE is set by the human at registration (never by the model):
 from __future__ import annotations
 
 import os
+import time
 from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
 
+import diagnostics
 from calendar_tools import parse_local
 from plan_model import norm
 
@@ -92,26 +94,41 @@ def match_draft(plan_id: str, to: str, subject: str, body: str) -> Record:
 
 
 async def approve(ctx, message: str) -> str:
-    """'approved' or 'cancelled_by_user'; raises ApprovalUnavailable (fail closed)."""
+    """('approved' | 'not_approved', client_action); raises ApprovalUnavailable (fail closed).
+
+    Anything other than an explicit accept with approve=true - decline, cancel, an error,
+    or an automatic answer by the client - is 'not_approved'. The client's answer type
+    is reported as-is; it is never presented as a decision the user made."""
     current = mode()
     if current == "host":
-        return "approved"
+        return "approved", "host_prompt"
     if current != "elicit":
         raise ApprovalUnavailable(f"Unknown DG_APPROVAL_MODE '{current}'; writes are refused.")
     session = getattr(getattr(ctx, "request_context", None), "session", None)
     params = getattr(session, "client_params", None)
-    if params is None or params.capabilities.elicitation is None:
+    facts = diagnostics.client_facts(params)
+    if not facts["capability_declared"]:
+        diagnostics.record(event="elicitation", mode=current, outcome="approval_unavailable", **facts)
         raise ApprovalUnavailable("This MCP client cannot ask the user (no elicitation); writes are refused.")
-    result = await ctx.elicit(message=message, schema=Confirm)
-    accepted = result.action == "accept" and getattr(result, "data", None) and result.data.approve
-    return "approved" if accepted else "cancelled_by_user"
+    start = time.monotonic()
+    try:
+        result = await ctx.elicit(message=message, schema=Confirm)
+        action, data = result.action, getattr(result, "data", None)
+    except Exception as exc:  # the client failed to answer: never treat as approval
+        action, data = f"error:{type(exc).__name__}", None
+    accepted = action == "accept" and data is not None and data.approve is True
+    outcome = "approved" if accepted else "not_approved"
+    diagnostics.record(event="elicitation", mode=current, action=action,
+                       approve=None if data is None else bool(data.approve), outcome=outcome,
+                       elapsed_ms=int((time.monotonic() - start) * 1000), **facts)
+    return outcome, action
 
 
-async def approve_plan(ctx, plan_id: str) -> str:
+async def approve_plan(ctx, plan_id: str) -> tuple[str, str]:
     """One approval per plan; a modified plan has a new id and needs a new approval."""
     if plan_id in _APPROVED:
-        return "approved"
-    state = await approve(ctx, record(plan_id).view)
+        return "approved", "already_approved"
+    state, action = await approve(ctx, record(plan_id).view)
     if state == "approved":
         _APPROVED.add(plan_id)
-    return state
+    return state, action

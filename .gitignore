@@ -17,6 +17,14 @@ L06-MCP-Gmail-Calendar_slides-v03.html
 *.pdf
 *.docx
 
+# --- Local diagnostics (sanitized, but local only) ---
+logs/
+
+# --- Unredacted screenshot originals: kept outside the repo; never commit copies of them ---
+*-original*
+*.orig.png
+screenshots/raw/
+
 # --- Python / uv ---
 .venv/
 __pycache__/

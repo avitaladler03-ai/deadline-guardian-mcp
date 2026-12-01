@@ -1,6 +1,6 @@
 # Prompt log — Student A (Avital Adler)
 
-Real prompts given to Claude Code (desktop, shared team Claude account) on Student A's computer,
+Real prompts given to Claude Code (desktop app and, from Prompt 28, the CLI; shared team Claude account) on Student A's computer,
 numbered in order. English prompts are copied **verbatim** from the session transcript.
 Prompts written in Hebrew are given as an **English translation** (marked). Nothing is reconstructed
 from memory. Agent-internal messages (e.g. the reviewer subagent's report) are not prompts and are
@@ -950,4 +950,212 @@ Run automated tests before any live write operations. Preserve Noa's planned con
 Document implementation decisions and actual prompts. Keep all artifacts in English and responses concise in Hebrew.
 
 Wait for my approval before live Gmail or Calendar write tests.
+```
+
+## Sessions after Prompt 20 (recovered from transcripts)
+
+Prompts 21–33 were recovered on 2026-12-01 from the local Claude Code transcripts of five sessions on
+Student A's computer, in timestamp order. Prompt texts are verbatim. Every prompt in this range was
+written in English. Outcomes summarise the agent's final reply. Account addresses, draft/event IDs and
+calendar links that appear in some replies are left out on purpose. The full replies stay in the local
+transcripts, which are not committed.
+
+| Session | Host | Used for |
+|---|---|---|
+| `61e32ab3` | Claude desktop app (Code tab) | main project session (Prompts 1–21, 25–26) |
+| `99906179` | Claude desktop app (Code tab) | Phase 6 session (Prompts 22–24, 29–30, 32–33) |
+| `3a0fde58` | Claude desktop app (Code tab) | desktop elicitation retest (Prompt 27) |
+| `5384c56b` | Claude Code CLI 2.1.332 | CLI elicitation retest (Prompt 28) |
+| `a912029c` | Claude Code CLI 2.1.333 (`--permission-mode default`) | Scenario B live run (Prompt 31) |
+
+**Not recoverable from transcripts (flagged):** Student A's manual actions outside the chat. These are
+the choices in approval dialogs, the screenshots and the Google UI checks. They are evidenced
+instead by the sanitized approval diagnostics (`docs/ELICITATION_TESTS.md`, `docs/DEMO_RESULTS.md`)
+and the screenshots.
+
+## Prompt 21 — 2026-12-01 17:55 (Israel time) — Active
+
+**Outcome:** Server registered in Claude Code at local scope (`DG_APPROVAL_MODE=elicit`), connection verified. The agent gave step-by-step instructions for a new session: Scenario A and a no-write elicitation probe. No writes.
+
+```text
+Phase 5 push completed successfully. I approve Phase 6.
+
+Register the MCP server locally in Claude Code and verify connectivity, tool discovery, and elicitation support.
+
+Proceed with classroom scenarios A–D. Stop and request my explicit approval before any live write operation.
+
+If elicitation is unsupported, present secure alternatives without weakening the approval mechanism. Do not implement a fallback without my approval.
+
+Document actual results and prompts. Preserve Noa's planned contribution.
+
+Keep responses concise in Hebrew and all project artifacts in English.
+```
+
+## Prompt 22 — 2026-12-01 18:01 (Israel time) — Active
+
+**Outcome:** In a new desktop session, the agent confirmed that `gmail-calendar` is connected and listed its 7 tools (5 read-only, 2 write with approval). It called no tool. Screenshot `01-mcp-connected.png`.
+
+```text
+Check whether the custom local MCP server `gmail-calendar` is available in this session. List its seven available MCP tools. Do not perform any write operations or modify any configuration.
+```
+
+## Prompt 23 — 2026-12-01 18:06 (Israel time) — Active
+
+**Outcome:** Scenario A: `list_events` returned one event tomorrow, *Seminar* 09:00–10:30, which matches Google Calendar. Screenshot `02-scenario-a.png`.
+
+```text
+What do I have in my calendar tomorrow?
+```
+
+## Prompt 24 — 2026-12-01 18:07 (Israel time) — Active
+
+**Outcome:** Elicitation probe in the desktop app: `create_event` returned `cancelled_by_user` (the old label) with no dialog shown, and nothing was written. The agent's reply said "the server asked for approval", which is inaccurate: no dialog appeared (see Prompt 25). Screenshot `03-elicitation-probe.png`.
+
+```text
+Create a calendar event called "Elicitation probe" tomorrow from 10:00 to 10:15.
+```
+
+## Prompt 25 — 2026-12-01 18:09 (Israel time) — Active
+
+**Outcome:** The agent analysed the probe transcript. The desktop app declares elicitation but answers automatically without a dialog, and the `cancelled_by_user` label is misleading. No event exists (fingerprint and text search). Elicitation was not marked as verified, and alternatives were proposed. No writes.
+
+```text
+Scenario A passed and all seven MCP tools are available.
+
+The elicitation probe returned a cancellation, but no approval dialog appeared and I did not manually decline anything.
+
+Inspect the new session transcript and determine why the request was cancelled. Verify that no event was created.
+
+Do not mark elicitation support as verified without evidence. Review the saved screenshots and recommend the next safe step.
+
+Do not perform any write operations. Respond concisely in Hebrew.
+```
+
+## Prompt 26 — 2026-12-01 18:11 (Israel time) — Active
+
+**Outcome:** Alternatives 1 and 2 approved. The status was renamed to `not_approved` + `client_action` (D-24) and sanitized diagnostics were added (D-25), with tests updated: 47 pass. The agent gave retest instructions for the desktop app and the CLI. No `host` fallback, no writes.
+
+```text
+I approve alternatives 1 and 2 only.
+
+1. Correct the misleading cancellation status, add sanitized diagnostic logging, and update the relevant tests.
+2. Retest elicitation in Claude Desktop and, if necessary, Claude Code CLI.
+
+Preserve the fail-closed approval mechanism. Do not implement host-based approval or any weaker fallback without my explicit approval.
+Document the compatibility issue, evidence, decisions, and actual test results. Update the PRD and prompt log accordingly.
+Do not perform live write operations. Guide me through any required manual steps in Hebrew.
+```
+
+## Prompt 27 — 2026-12-01 18:13 (Israel time) — Active
+
+**Outcome:** Desktop retest: no dialog appeared. The client answered `decline` in 43 ms, so the result was `not_approved` and nothing was written. Screenshot `04-desktop-retest.png`.
+
+```text
+Create a calendar event called "Elicitation probe desktop" tomorrow from 11:00 to 11:15.
+```
+
+## Prompt 28 — 2026-12-01 18:15 (Israel time) — Active
+
+**Outcome:** CLI retest: the server's dialog appeared with the exact event details, and Student A declined manually after 254 s. The result was `not_approved` and nothing was written. The CLI agent's reply wrongly suggested that the CLI might not support elicitation, but the dialog is shown in `05-cli-retest.png`. Screenshots `05-cli-retest.png`, `05b-cli-declined.png`.
+
+```text
+Create a calendar event called "Elicitation probe CLI" tomorrow from 11:30 to 11:45.
+```
+
+## Prompt 29 — 2026-12-01 18:21 (Israel time) — Active
+
+**Outcome:** The agent reviewed transcripts, diagnostics and screenshots, and verified that no probe event exists. It documented the CLI support and the desktop limitation (D-26, `docs/ELICITATION_TESTS.md`) and wrote the CLI demo runbook (D-27, `docs/DEMO_RUNBOOK_CLI.md`). No settings file was changed, because no allow rules exist. No writes.
+
+```text
+Both retests are complete.
+
+Desktop: no approval dialog appeared; the client returned decline automatically.
+
+CLI: the actual server approval dialog appeared with the exact event details. I manually selected Decline. The result was `not_approved`, `written: false`.
+
+Screenshots are saved. The CLI displayed Auto mode.
+
+Review the transcripts, diagnostic logs, and screenshots. Verify no events were created. Document CLI elicitation support and the Desktop limitation.
+
+Prepare the remaining classroom demos using CLI, with appropriate permission settings and the existing fail-closed approval mechanism.
+
+Request my explicit approval before live writes. Respond concisely in Hebrew.
+```
+
+## Prompt 30 — 2026-12-01 18:25 (Israel time) — Active
+
+**Outcome:** Scenario B approved for the CLI only (D-29). PRD v0.7 renames the status to `not_approved` (P-04 → D-28). The agent ran a read-only baseline check (no "L06 test" draft, no events today) and gave step-by-step CLI instructions.
+
+```text
+I approve Scenario B in CLI only.
+
+Use `claude --permission-mode default` and preserve the server-side elicitation mechanism.
+
+Create the "L06 test" Gmail draft and the "MCP works" calendar event using the dedicated Google account only. Never send the email.
+
+Guide me step by step through each approval and required screenshot. Verify both results through read-only checks.
+
+Resolve P-04 by updating the outdated PRD status to `not_approved`.
+
+Document the actual results and prompts. Stop before Scenario C and wait for my approval.
+
+Respond concisely in Hebrew.
+```
+
+## Prompt 31 — 2026-12-01 18:28 (Israel time) — Active
+
+**Outcome:** Scenario B live run in the CLI. The agent read the current Israel time (18:28) with one shell command, then called `create_draft` and `create_event`. Student A approved each write in Claude Code's permission prompt and in the server's dialog. Created: draft "L06 test" to the dedicated test account (not sent) and event "MCP works" 22:28–22:58. Screenshots `06`–`10` (`07`–`09` redacted).
+
+```text
+Create a Gmail draft to me with subject "L06 test" and body "MCP draft test from Deadline Guardian.", and add a calendar event "MCP works" today, starting 4 hours from now, for 30 minutes.
+```
+
+## Prompt 32 — 2026-12-01 18:34 (Israel time) — Active
+
+**Outcome:** Read-only verification. The draft exists (From = To = the dedicated account, exact body), nothing is in Sent and no non-draft copy exists, and the event exists at 22:28–22:58. The diagnostics show two explicit approvals. The agent found the account address in screenshots 07–09 and the event link in 08. Results are in `docs/DEMO_RESULTS.md`.
+
+```text
+Scenario B completed successfully. Both writes were explicitly approved through CLI.
+
+The Gmail draft "L06 test" and calendar event "MCP works" were created. Screenshots are saved.
+
+Verify both results through read-only checks, confirm nothing was sent, review screenshots for sensitive information, and document the results.
+
+Stop before Scenario C. Respond concisely in Hebrew.
+```
+
+## Prompt 33 — 2026-12-01 18:36 (Israel time) — Active
+
+**Outcome:** The original screenshots were copied outside the repository and OneDrive, with SHA-256 verified. Screenshots 07–09 were replaced in the repo by permanently redacted copies: solid boxes over the account address, the display name, the draft and event IDs, the calendar link and the local path, and no metadata. A test now blocks unreviewed screenshots. Prompts 21–33 were recovered from the transcripts. The agent ran a security audit, staged a commit and wrote the Scenario C guide. No live writes.
+
+```text
+Approved. Create sanitized copies of screenshots 07, 08, and 09, permanently redacting email addresses, event links, identifiers, and personal paths wherever visible.
+
+Keep originals outside the repository. Ensure only sanitized screenshots can be committed.
+
+Recover the missing actual prompts and responses from the other session transcripts and complete PROMPT_LOG_A.md chronologically. Do not invent missing content; flag anything unavailable.
+
+Run a security audit and prepare a commit.
+
+I also approve preparation for Scenario C. Guide me through the CLI demo step by step and request explicit approval before live writes.
+
+Keep responses concise in Hebrew and artifacts in English.
+```
+
+## Prompt 34 — 2026-12-01 18:44 (Israel time) — Active
+
+**Outcome:** The project path was also redacted from screenshots 05, 05b and 06, after the originals were checked against the copies outside the repo. Hashes were updated and the security scan and 49 tests passed again. The verified changes were committed (push command given to Student A). The agent ran a live read-only availability check for Scenario C and gave step-by-step CLI instructions. The Scenario C result is recorded in `docs/DEMO_RESULTS.md` once run.
+
+```text
+I approve the commit and Scenario C.
+
+Before committing, redact personal directory paths from screenshots 05, 05b, 06, and any other affected screenshots. Update the reviewed hashes and rerun security checks and tests.
+
+Commit the verified changes and provide the push command.
+
+I approve creating one "Study group" event on December 2, 2026, from 10:30 to 11:30, subject to live availability verification and explicit server-side approval.
+
+Guide me through the CLI demo. Stop before Scenario D.
+
+Keep responses concise in Hebrew and artifacts in English.
 ```

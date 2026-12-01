@@ -11,7 +11,7 @@ import server
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER_MODULES = ["server.py", "actions.py", "approval.py", "planning.py", "plan_model.py",
-                  "calendar_tools.py", "gmail_tools.py", "google_auth.py", "safety.py"]
+                  "calendar_tools.py", "gmail_tools.py", "google_auth.py", "safety.py", "diagnostics.py"]
 CLASSROOM = {  # name -> classroom parameters in order, with classroom defaults
     "search_emails": [("query", None), ("max_results", 10)],
     "read_email": [("message_id", None)],

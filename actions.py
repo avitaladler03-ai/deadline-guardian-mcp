@@ -26,6 +26,13 @@ def api_error(exc: HttpError) -> dict:
                      "without duplicates (nothing is deleted automatically)."}
 
 
+def not_approved(action: str) -> dict:
+    return {"status": "not_approved", "written": False, "client_action": action,
+            "reason": "No explicit approval was received from the user, so nothing was written. "
+                      "client_action is what the MCP client returned; it does not prove that the "
+                      "user saw or declined a dialog."}
+
+
 def guarded(call):
     try:
         return call()
@@ -70,11 +77,11 @@ async def create_event(ctx, title, start, end, description="", plan_id="") -> di
         existing = cal.find_by_fingerprint(svc, cal.fingerprint(title, s, e))
         if existing:
             return {**existing, "status": "already_exists", "written": False}
-        state = await (approval.approve_plan(ctx, plan_id) if plan_id else approval.approve(
+        state, action = await (approval.approve_plan(ctx, plan_id) if plan_id else approval.approve(
             ctx, f"Create calendar event?\n{title}\n{s:%a %d/%m/%Y %H:%M} - {e:%H:%M} "
                  f"(Israel time)\n{description}"))
         if state != "approved":
-            return {"status": state, "written": False}
+            return not_approved(action)
         return cal.create_event(svc, title, start, end, description, plan_id)
     except approval.PlanMismatch as exc:
         return {"status": "rejected", "written": False, "reason": str(exc)}
@@ -98,10 +105,10 @@ async def create_draft(ctx, to, subject, body, plan_id="") -> dict:
                         "reason": f"{len(missing)} plan event(s) missing; the draft is created last."}
         if gm.find_identical_draft(svc, to, subject, body):
             return {"status": "already_exists", "written": False, "to": to, "subject": subject}
-        state = await (approval.approve_plan(ctx, plan_id) if plan_id else approval.approve(
+        state, action = await (approval.approve_plan(ctx, plan_id) if plan_id else approval.approve(
             ctx, f"Create Gmail DRAFT (it will NOT be sent)?\nTo: {to}\nSubject: {subject}\n\n{body}"))
         if state != "approved":
-            return {"status": state, "written": False}
+            return not_approved(action)
         return gm.create_draft(svc, to, subject, body)
     except approval.PlanMismatch as exc:
         return {"status": "rejected", "written": False, "reason": str(exc)}

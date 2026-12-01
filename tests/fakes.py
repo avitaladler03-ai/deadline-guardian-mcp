@@ -117,10 +117,13 @@ class FakeCtx:
     def __init__(self, supports=True, answers=(("accept", True),)):
         caps = SimpleNamespace(elicitation=object() if supports else None)
         self.request_context = SimpleNamespace(
-            session=SimpleNamespace(client_params=SimpleNamespace(capabilities=caps)))
+            session=SimpleNamespace(client_params=SimpleNamespace(
+                capabilities=caps, clientInfo=SimpleNamespace(name="fake-client", version="1.0"))))
         self.answers, self.prompts = list(answers), []
 
     async def elicit(self, message, schema):
         self.prompts.append(message)
         action, ok = self.answers.pop(0) if self.answers else ("accept", True)
+        if action == "raise":
+            raise RuntimeError("client failed")
         return SimpleNamespace(action=action, data=schema(approve=ok) if action == "accept" else None)

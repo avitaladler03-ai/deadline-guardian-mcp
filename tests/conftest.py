@@ -17,10 +17,11 @@ NOW = datetime(2026, 12, 1, 10, 0, tzinfo=calendar_tools.TZ)  # Tuesday
 
 
 @pytest.fixture(autouse=True)
-def clean_state(monkeypatch):
+def clean_state(monkeypatch, tmp_path):
     approval._RECORDS.clear()
     approval._APPROVED.clear()
     monkeypatch.setenv("DG_APPROVAL_MODE", "elicit")
+    monkeypatch.setenv("DG_LOG_DIR", str(tmp_path / "logs"))
     monkeypatch.setattr(calendar_tools, "now", lambda: NOW)
 
 

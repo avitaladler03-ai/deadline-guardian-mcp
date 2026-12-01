@@ -29,8 +29,8 @@ def test_single_write_needs_approval_and_decline_writes_nothing(google):
     ok, no = FakeCtx(), FakeCtx(answers=[("decline", False), ("cancel", False)])
     assert go(server.create_event("MCP works", "2026-12-01T14:00", "2026-12-01T15:00", ctx=ok))["status"] == "created"
     assert "MCP works" in ok.prompts[0] and "14:00" in ok.prompts[0]
-    assert go(server.create_event("Other", "2026-12-01T16:00", "2026-12-01T17:00", ctx=no))["status"] == "cancelled_by_user"
-    assert go(server.create_draft("me", "L06 test", "hi", ctx=no))["status"] == "cancelled_by_user"
+    assert go(server.create_event("Other", "2026-12-01T16:00", "2026-12-01T17:00", ctx=no))["status"] == "not_approved"
+    assert go(server.create_draft("me", "L06 test", "hi", ctx=no))["status"] == "not_approved"
     assert len(cal.inserts()) == 1 and gm.created() == []
 
 

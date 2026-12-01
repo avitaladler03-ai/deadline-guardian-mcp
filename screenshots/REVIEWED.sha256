@@ -1,0 +1,14 @@
+# SHA-256 of every reviewed screenshot. tests/test_screenshots.py fails for any PNG not listed here
+# (new, unreviewed or an unredacted original put back). Originals of redacted files live outside the repo.
+# sha256  file  review
+88f6aa55ee88b9391a65bcf0632dfba3a38e59cf4b8d774b6c070a90705bbe9c  01-mcp-connected.png  clean
+b8d97269423b93c0dfd3036ebae206266d2a61b90b5aa5241ca7d733aea4806f  02-scenario-a.png  clean
+b02387d76541f35a3696312efc75c188cfd2817f73b34f38caf947bc1615dfb4  03-elicitation-probe.png  clean
+f095dbd86a52452bf34f7f952fb2bc7d44e8d580b4821c383b790e38b5e9b288  04-desktop-retest.png  clean
+6dd8da265c01cba397b3c4e8022fc3c128e9040abaa4b9fcfd9db5168f9c6a63  05-cli-retest.png  redacted
+74a7455d9c80d9fad8eec8d3b881bcabbb15b3972b01bf9c80660b4674f23085  05b-cli-declined.png  redacted
+7ffdd5a5785e1e245f8fa6594bc4e827ea4ad0648c14b0e389791a4f606fa56c  06-b-event-dialog.png  redacted
+803ae00e25a938244a0cb8607f96661b65e13b64d6c62394f2729c9d26e7cc14  07-b-draft-dialog.png  redacted
+fef1d4a62ae06724bc14b232235bf2489191d425abb591346a6faa983d6f7e90  08-b-result.png  redacted
+c5e022a1c81d0462ca9db578e7bf018e594f5663329ff28f26808e9b084ba03e  09-b-gmail-drafts.png  redacted
+b37b4ec115e1a856d0cb08fb66759327ce05089380627621dbef1aac676845fa  10-b-calendar.png  clean
