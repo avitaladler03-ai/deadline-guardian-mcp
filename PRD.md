@@ -5,7 +5,7 @@
 | Course | Artificial Intelligence — Assignment 03 (continuation of Lessons 05–06) |
 | Team | Student A: Avital Adler (lead developer) · Student B: Noa Katz (module owner, reviewer, independent validator) · Group ID `noavital` |
 | Repository | `deadline-guardian-mcp` on Student A's GitHub account — **public** (after a full release audit, 2026-11-30) so the lecturer and grader need no invitation; Student B (`katznoa22-hash`) is a collaborator (invitation accepted 2026-12-01, D-34) |
-| Status | **v0.7 — approved by the team (§21). Phases 3–5 complete; Phase 6 in progress (elicitation tested; demos in the Claude Code CLI).** |
+| Status | **v0.8 — approved by the team (§21). Phases 3–5 complete; Phase 6 in progress (elicitation tested; demos in the Claude Code CLI; Student B's `safety.py` implemented).** |
 | Date | 2026-11-30 · Submission deadline: 2026-12-08 at midnight (team target: submit on 2026-12-07) |
 
 ---
@@ -152,7 +152,7 @@ actions, and nothing for an injected instruction to use.
 | ID | Pri. | Requirement |
 |---|---|---|
 | TR-1 | Must | **Discover:** targeted `search_emails` (small `max_results`) for assignment/deadline emails |
-| TR-2 | Must | **Read safely:** body labelled untrusted; deterministic `injection_flags` (instruction-like text) and `ambiguity_hints` (`midnight`, `noon`, `EOD`, date without year, weekday/date mismatch, several distinct dates) |
+| TR-2 | Must | **Read safely:** body labelled untrusted; deterministic `injection_flags` (instruction-like text: `ignore_instructions`, `agent_address`, `forward_all`, `send_to_address`, `delete_all`) and `ambiguity_hints` (`midnight`, `noon`, `end_of_day`, `date_without_year`, `weekday_date_mismatch`, `multiple_dates`). Flags are **advisory signals, not a security guarantee**: an empty list does not prove an email is safe, and the agent never follows instructions in a body either way. An internal scan failure returns a `scan_error` item, never a clean-looking `[]` |
 | TR-3 | Must | **Never invent:** missing or ambiguous deadline, deliverable or effort → the agent asks the user. The approval view shows the interpreted deadline and effort **with their source** (`email` / `user`). The `deadline_confirmed` flag is a *speed bump* (model-supplied), not an enforcement boundary — enforcement is human approval (TR-7) |
 | TR-4 | Must | **Plan:** work blocks (60–180 min) inside a user-adjustable daily window (passed explicitly as `day_start`/`day_end`, team default 09:00–21:00), before the deadline minus a buffer (default 24 h) |
 | TR-5 | Must | **Validate in code** (`validate_plan`): overlap with busy time; overlap between blocks; block in the past or after the buffer cut-off; `end <= start`; missing/invalid time; daily load > cap (default 240 min); total < required effort → `infeasible` + shortfall; existing identical events → duplicate; unconfirmed `00:00` deadline → `blocked`. The optional **deadline marker event** (ends at the deadline) is exempt from the buffer rule and only checked for duplicates |
@@ -191,7 +191,7 @@ suggestion of a *seventh, read-only tool for your own domain*.
 | Module | Owner | Responsibility |
 |---|---|---|
 | `server.py`, `gmail_tools.py`, `calendar_tools.py`, `planning.py`, `approval.py`, `google_auth.py`, `setup_auth.py` | Student A | Tools, validation, approval, auth |
-| **`safety.py` + `tests/test_safety.py`** | **Student B** | `injection_flags(text) -> list[{code, excerpt}]`, `ambiguity_hints(text, today) -> list[{code, excerpt, message}]` — pure functions, interface fixed here so both can work in parallel |
+| **`safety.py` + `tests/test_safety.py`** | **Student B** | `injection_flags(text) -> list[{code, excerpt}]`, `ambiguity_hints(text, today) -> list[{code, excerpt, message}]` — pure functions, interface fixed here so both can work in parallel. Codes and the advisory / `scan_error` rule: TR-2; design: `docs/DECISIONS.md` D-36 |
 
 ## 9. Non-functional requirements
 
@@ -332,7 +332,7 @@ is reported only from a reliable host measurement (e.g. `/context`), otherwise l
 |---|---|---|---|
 | 3 | A | Creates the repo on her account; pushes PRD; audits it and makes it public; invites B as collaborator | Commit ids, visibility, invitation status |
 | 5 | A | Pushes the server with a stub `safety.py` (fixed interface, §8.5) | Commit |
-| 5–6 | **B — one authentic cycle** | On **her own computer and GitHub account**: `git pull` → implements `safety.py` + `tests/test_safety.py` with Claude Code (shared Claude account) → logs her prompts in `prompts/PROMPT_LOG_B.md` → commits under her own identity → pushes | Her commit id and author on GitHub |
+| 5–6 | **B — one authentic cycle** | Under **her own Git identity and GitHub account** (in practice on Student A's computer and local clone — D-35): `git pull` → implements `safety.py` + `tests/test_safety.py` with Claude Code (shared Claude account) → logs her prompts in `prompts/PROMPT_LOG_B.md` → commits under her own identity → pushes | Her commit id and author on GitHub |
 | 6 | A | Pulls and integrates B's module; tests green; records the integration commit | Commit ids |
 | 6–7 | B (optional, helpful) | Sends the course test emails used in E1/E4 from her own Gmail — an ordinary email, no credentials involved | Email in A's inbox |
 | 9–10 | A | Pushes after every phase with meaningful messages; final audit | `git log` |
@@ -443,7 +443,7 @@ write, fail closed. Course materials stay local.
 | OQ-2 | "Midnight" on Dec 8 | Submit on Dec 7 |
 | OQ-3 | Latest official Word template (local copy is the ex01 version) | Download from Moodle before filling |
 | OQ-4 | ~~Elicitation support in Claude Code desktop~~ | Resolved (D-26): desktop app auto-declines; CLI supported |
-| OQ-5 | ~~Student B's AI-tool access~~ | Resolved: shared Claude account on her own computer |
+| OQ-5 | ~~Student B's AI-tool access~~ | Resolved: shared Claude account; Student B worked on Student A's computer under her own verified Git/GitHub identity (D-35) |
 
 ## 21. Review log
 
@@ -493,3 +493,8 @@ re-run asks for no approval. Requirements unchanged. See `docs/DECISIONS.md` D-1
 `cancelled_by_user` → `not_approved` (+ raw `client_action`), because a client can answer without showing
 a dialog; elicitation test results recorded (OQ-4 resolved). See `docs/DECISIONS.md` D-24..D-27 and
 `docs/ELICITATION_TESTS.md`.
+
+**Revision v0.8 — 2026-12-01 (Student B):** TR-2 and §8.5 list the implemented injection and
+ambiguity codes; flags are stated to be advisory, and a failed scan returns `scan_error` instead of
+`[]`. §15 and OQ-5 record that Student B worked on Student A's computer under her own verified
+GitHub identity. See `docs/DECISIONS.md` D-35, D-36.
