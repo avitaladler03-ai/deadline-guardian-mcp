@@ -1,7 +1,6 @@
 # Phase 8 — integration check from a fresh clone
 
-Run on 2026-12-01 (~22:00 Israel time) by the agent at Student A's request (Prompt 74), on Student A's
-computer. Decision: D-45. No demo scenario was repeated; no draft, event or email was created.
+Run on 2026-12-01 (~22:00 Israel time) by the agent at Student A's request (Prompt 74). Decision: D-45. No demo scenario was repeated; no draft, event or email was created.
 
 ## 1. Repository state before the check
 

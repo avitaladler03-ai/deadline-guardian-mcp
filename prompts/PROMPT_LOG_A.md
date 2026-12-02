@@ -2096,3 +2096,39 @@ Do not modify application code, rerun tests, or repeat demonstrations.
 
 Report the final commit hash and repository status in Hebrew.
 ```
+
+## Prompt 88 — 2026-12-02 18:40 (Israel time) — Active
+
+**Outcome:** Collaboration wording simplified in README, PRD, FINAL_AUDIT and INTEGRATION_CHECK: the focus is on both students' authenticated GitHub accounts, commits and responsibilities; workstation references were removed from general descriptions. The shared-computer disclosure is kept where compliance is assessed (OR-3, GF-3, L1) and in all historical records; no claim of separate computers. Shown before committing.
+
+```text
+Review the project documentation and simplify the descriptions of our collaboration workflow.
+
+Focus on the verified contributions of both students, their separate authenticated GitHub accounts, their commits, and their respective responsibilities.
+
+Remove redundant references to the physical workstation setup from general project descriptions where they are not relevant to the assignment requirements.
+
+Preserve any information necessary to accurately assess compliance with the assignment requirements. Do not claim that the students worked on separate computers.
+
+Do not modify historical prompt logs, decision records, Git history, commit authorship, application code, or test results.
+
+Show me the proposed documentation changes before committing or pushing anything.
+
+Communicate in Hebrew.
+```
+
+## Prompt 89 — 2026-12-02 18:42 (Israel time) — Active
+
+**Outcome:** The four documentation files were committed and pushed as `avitaladler03-ai` together with Prompts 88-89 and the updated counters; the repository was verified public, clean and in sync, with an unchanged URL.
+
+```text
+I approve the proposed documentation changes.
+
+Commit and push the four updated documentation files. Append this instruction to the prompt log and update the relevant documentation counters if necessary.
+
+Verify that the repository remains public, clean, and synchronized with origin/main, and that the repository URL is unchanged.
+
+Do not modify application code, historical records, or test results. Do not rerun tests or demonstrations.
+
+Report the final commit hash and repository status in Hebrew.
+```

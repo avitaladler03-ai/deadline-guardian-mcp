@@ -313,14 +313,15 @@ results were recorded before the fix and are left as they were (only the summary
 | Product | Topic and concept, PRD and its approval, all product decisions | Owner of `safety.py` (injection flags, ambiguity hints) |
 | Code and tests | Directed the server implementation with Claude Code and approved every step | Implemented `safety.py` and `tests/test_safety.py` (37 tests) with Claude Code; commit `5e674af` |
 | Google and demos | Dedicated test account, OAuth setup, all live runs and every approval/decline | Wrote and sent the two demo emails (E1, E4) from her own Gmail |
-| Process | Integration, verification, documentation | Her own prompt log; documented the shared-computer setup (D-35) and her design (D-36) |
+| Process | Integration, verification, documentation | Her own prompt log; documented her collaboration setup (D-35) and her design (D-36) |
 
-Both students committed under their own GitHub identities. Student B worked on Student A's computer
-in the same clone, with her own Git identity and her own verified GitHub sign-in (D-35).
+Both students connected to the repository with their own authenticated GitHub accounts and committed
+under their own identities; Student B's sign-in was verified against the GitHub API before her commit
+`5e674af` (D-35).
 
 | Document | Purpose |
 |---|---|
-| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (87) |
+| [prompts/PROMPT_LOG_A.md](prompts/PROMPT_LOG_A.md) | Student A's numbered real prompts (89) |
 | [prompts/PROMPT_LOG_B.md](prompts/PROMPT_LOG_B.md) | Student B's numbered real prompts (5) |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Who decided what, and when (D-01 … D-52) |
 | [AI_USAGE.md](AI_USAGE.md) | AI-usage declaration |

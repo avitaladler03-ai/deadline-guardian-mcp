@@ -326,13 +326,13 @@ among other submissions.
 Efficiency: tool-call counts and wall-clock time per scenario come from real transcripts; token usage
 is reported only from a reliable host measurement (e.g. `/context`), otherwise labelled as an estimate.
 
-## 15. Collaboration plan (two GitHub accounts, one shared Claude account; in practice one computer, D-35)
+## 15. Collaboration plan (two GitHub accounts, one shared Claude account)
 
 | Phase | Who | Work | Evidence |
 |---|---|---|---|
 | 3 | A | Creates the repo on her account; pushes PRD; audits it and makes it public; invites B as collaborator | Commit ids, visibility, invitation status |
 | 5 | A | Pushes the server with a stub `safety.py` (fixed interface, §8.5) | Commit |
-| 5–6 | **B — one authentic cycle** | Under **her own Git identity and GitHub account** (in practice on Student A's computer and local clone — D-35): `git pull` → implements `safety.py` + `tests/test_safety.py` with Claude Code (shared Claude account) → logs her prompts in `prompts/PROMPT_LOG_B.md` → commits under her own identity → pushes | Her commit id and author on GitHub |
+| 5–6 | **B — one authentic cycle** | Under **her own Git identity and verified GitHub account** (D-35): `git pull` → implements `safety.py` + `tests/test_safety.py` with Claude Code (shared Claude account) → logs her prompts in `prompts/PROMPT_LOG_B.md` → commits under her own identity → pushes | Her commit id and author on GitHub |
 | 6 | A | Pulls and integrates B's module; tests green; records the integration commit | Commit ids |
 | 6–7 | B (optional, helpful) | Sends the course test emails used in E1/E4 from her own Gmail — an ordinary email, no credentials involved | Email in A's inbox |
 | 9–10 | A | Pushes after every phase with meaningful messages; final audit | `git log` |
@@ -443,7 +443,7 @@ write, fail closed. Course materials stay local.
 | OQ-2 | "Midnight" on Dec 8 | Submit on Dec 7 |
 | OQ-3 | Latest official Word template (local copy is the ex01 version) | Download from Moodle before filling |
 | OQ-4 | ~~Elicitation support in Claude Code desktop~~ | Resolved (D-26): desktop app auto-declines; CLI supported |
-| OQ-5 | ~~Student B's AI-tool access~~ | Resolved: shared Claude account; Student B worked on Student A's computer under her own verified Git/GitHub identity (D-35) |
+| OQ-5 | ~~Student B's AI-tool access~~ | Resolved: shared Claude account; Student B worked under her own verified Git/GitHub identity (D-35) |
 
 ## 21. Review log
 

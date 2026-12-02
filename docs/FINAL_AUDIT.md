@@ -79,16 +79,15 @@ the agent. ✅ = met with evidence · ⚠️ = partly met · ⏳ = still to do. 
 
 | ID | Recommendation | Status | Evidence / note |
 |---|---|---|---|
-| GF-1 | Numbered log of real prompts | ✅ | 87 (A) + 5 (B), verbatim, timestamps from transcripts |
-| GF-2 | Frequent pushes with meaningful messages | ✅ | 19 commits over 2026-11-30 – 12-01, one per phase step |
+| GF-1 | Numbered log of real prompts | ✅ | 89 (A) + 5 (B), verbatim, timestamps from transcripts |
+| GF-2 | Frequent pushes with meaningful messages | ✅ | 20 commits over 2026-11-30 – 12-02, one per phase step |
 | GF-3 | Both partners commit, push and pull | ✅ commit and push · pull not separately evidenced | Both students committed and pushed under their own accounts. Student B's work started from the up-to-date `main` in the shared clone, so no separate `git pull` by her is recorded. The official requirement on this topic (OR-3) is fully met |
 | GF-4 | Own topic and visible human control | ✅ | 52 decisions with "Decided by"; every live write approved or declined by Student A in the server dialog |
 
 ## 4. Limitations to state openly
 
-- **L1 — Collaboration on one computer (disclosure).** Student B worked on Student A's computer, in the
-  same clone and with the shared Claude account, under her own Git identity and verified GitHub
-  sign-in (D-35). This meets OR-3 as worded; it is disclosed so that the setup is transparent.
+- **L1 — Shared workstation (disclosure).** Both students worked on the same computer; Student B used
+  her own Git identity and verified GitHub account (D-35). OR-3 does not require separate computers.
 - **L2 — Supplementary screenshot 22a does not exist.** It is not one of the three required
   screenshots; E3's `validate_plan` result is documented from the transcript and `22b` exists. It was
   not recreated.
